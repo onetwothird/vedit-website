@@ -4,16 +4,14 @@ import { Changelog, Handles, Output, PromiseCard, Studio, Trio, Ways } from "./c
 import { Commands, Faq, FinalCta, Footer, Get, Presets } from "./components/SectionsC";
 import { TopBar } from "./components/TopBar";
 import { useScrollEffects } from "./hooks/useScrollEffects";
-import { useTheme } from "./hooks/useTheme";
 
 export default function App() {
-  const { choice, set } = useTheme();
   useScrollEffects();
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <span id="top" />
-      <TopBar theme={choice} setTheme={set} />
+      <TopBar />
       <main id="main">
         <Hero />
         <BuiltOn />
@@ -36,7 +34,7 @@ export default function App() {
         <Faq />
         <FinalCta />
       </main>
-      <Footer theme={choice} setTheme={set} />
+      <Footer />
     </>
   );
 }
