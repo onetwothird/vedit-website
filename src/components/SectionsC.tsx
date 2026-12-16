@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { CLAUDE_PROMPTS, COMMAND_INFO, COMMANDS, FAQ, FOOT_CATEGORIES, FREE_LIST, PIPE_STAGES, PRESET_INFO, PRESETS, REPO } from "../data";
 import { useActiveStep } from "../hooks/useActiveStep";
-import type { ThemeChoice } from "../hooks/useTheme";
 import { Arrow, CodeBlock, SectionHead } from "./ui";
 
 /* Get Vedit: price card + install tabs */
@@ -253,8 +252,7 @@ export function FinalCta() {
 }
 
 /* Footer */
-export function Footer({ theme, setTheme }: { theme: ThemeChoice; setTheme: (t: ThemeChoice) => void }) {
-  const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+export function Footer() {
   return (
     <footer>
       <div className="wrap">
@@ -293,7 +291,6 @@ export function Footer({ theme, setTheme }: { theme: ThemeChoice; setTheme: (t: 
             <a href={`${REPO}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">MIT License</a>
             <span>© 2026 Angelito P. Decatoria III</span>
           </div>
-          <button className="theme-btn" type="button" onClick={() => setTheme(dark ? "light" : "dark")} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>{dark ? "Light mode" : "Dark mode"}</button>
         </div>
       </div>
     </footer>
