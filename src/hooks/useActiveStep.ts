@@ -23,11 +23,17 @@ export function useActiveStep(count: number) {
       if (col && innerWidth < 900 && getComputedStyle(col).position === "sticky") {
         pinned = (parseFloat(getComputedStyle(col).top) || 0) + col.offsetHeight;
       }
-      const line = pinned ? Math.min(vh - 40, pinned + (vh - pinned) / 2) : vh / 2;
+      // desktop steps are pinned like the card: a step is current once it has locked into place
+      const first = getComputedStyle(nodes[0]);
+      const line = first.position === "sticky" ? (parseFloat(first.top) || 0) + 2
+        : pinned ? Math.min(vh - 40, pinned + (vh - pinned) / 2) : vh / 2;
       let next = 0;
       for (let i = 0; i < nodes.length; i++) {
         if (nodes[i].getBoundingClientRect().top <= line) next = Number(nodes[i].dataset.step);
       }
+      // once the story's end has scrolled into view the last step stays on, so you can keep scrolling down
+      const story = nodes[0].closest("[data-scrolly]");
+      if (story && story.getBoundingClientRect().bottom <= vh + 4) next = Number(nodes[nodes.length - 1].dataset.step);
       setActive((cur) => (cur === next ? cur : next));
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
