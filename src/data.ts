@@ -69,12 +69,12 @@ export const STEPS = [
 
 export type Shot = { key: string; tab: string; src: string; caption: string };
 export const SHOTS: Shot[] = [
-  { key: "home", tab: "Home", src: "images/home.png", caption: "Home. Choose what you are making, or choose a video and Vedit suggests the category." },
-  { key: "pick", tab: "Pick clips", src: "images/pick.png", caption: "Pick clips. Every clip is scored and ranked best first, with the reason it was picked." },
-  { key: "edit", tab: "Edit", src: "images/edit.png", caption: "Edit. Click a word to cut it or fix its spelling. Captions, text, b-roll, sound, framing, color, speed and transitions sit on one rail." },
-  { key: "framing", tab: "Framing", src: "images/framing.png", caption: "Framing. Any shape from 1:3 to 3:1 and 480p to 4K, with crop, blur or pad. The preview matches the export." },
-  { key: "export", tab: "Export", src: "images/export.png", caption: "Export. Render the clips you kept to the platform shapes you chose." },
-  { key: "guide", tab: "Guided tour", src: "images/guide.png", caption: "Guided tour. A pointer walks you through each screen, worded for the kind of video you are making." },
+  { key: "home", tab: "Home", src: "images/home.webp", caption: "Home. Choose what you are making, or choose a video and Vedit suggests the category." },
+  { key: "pick", tab: "Pick clips", src: "images/pick.webp", caption: "Pick clips. Every clip is scored and ranked best first, with the reason it was picked." },
+  { key: "edit", tab: "Edit", src: "images/edit.webp", caption: "Edit. Click a word to cut it or fix its spelling. Captions, text, b-roll, sound, framing, color, speed and transitions sit on one rail." },
+  { key: "framing", tab: "Framing", src: "images/framing.webp", caption: "Framing. Any shape from 1:3 to 3:1 and 480p to 4K, with crop, blur or pad. The preview matches the export." },
+  { key: "export", tab: "Export", src: "images/export.webp", caption: "Export. Render the clips you kept to the platform shapes you chose." },
+  { key: "guide", tab: "Guided tour", src: "images/guide.webp", caption: "Guided tour. A pointer walks you through each screen, worded for the kind of video you are making." },
 ];
 
 export const FEATURES: { title: string; text: string }[] = [
@@ -269,10 +269,10 @@ raw.mp4 ───▶ │ transcript (word timings)       │ ──▶ autocut �
 
 /* ---------- scrollytelling ---------- */
 export const HOW_STEPS: { title: string; shot: string; text: string; detail: string }[] = [
-  { title: "Import", shot: "images/home.png", text: "Drop in a video and choose what you’re making.", detail: "Vedit reads a word-level transcript, silences, scene changes and loudness. For game and event footage it also scores every second for loud bursts and fast motion, with no speech needed." },
-  { title: "Pick clips", shot: "images/pick.png", text: "Clips are ranked best first.", detail: "Each clip has a score and the reason it was picked. Untick the ones you don’t want, and use the arrow keys to move between them." },
-  { title: "Edit", shot: "images/edit.png", text: "Fix a word, cut a phrase, change the look.", detail: "Click a word to cut it or fix its spelling, and Shift-click to pick several. Captions, text, b-roll, sound, framing, color, speed and transitions sit on one rail beside the timeline." },
-  { title: "Export", shot: "images/export.png", text: "Render to every shape you chose.", detail: "You get the video, an .srt file, YouTube chapters and a thumbnail. Your original is never changed, and only the clips you edited are re-rendered." },
+  { title: "Import", shot: "images/home.webp", text: "Drop in a video and choose what you’re making.", detail: "Vedit reads a word-level transcript, silences, scene changes and loudness. For game and event footage it also scores every second for loud bursts and fast motion, with no speech needed." },
+  { title: "Pick clips", shot: "images/pick.webp", text: "Clips are ranked best first.", detail: "Each clip has a score and the reason it was picked. Untick the ones you don’t want, and use the arrow keys to move between them." },
+  { title: "Edit", shot: "images/edit.webp", text: "Fix a word, cut a phrase, change the look.", detail: "Click a word to cut it or fix its spelling, and Shift-click to pick several. Captions, text, b-roll, sound, framing, color, speed and transitions sit on one rail beside the timeline." },
+  { title: "Export", shot: "images/export.webp", text: "Render to every shape you chose.", detail: "You get the video, an .srt file, YouTube chapters and a thumbnail. Your original is never changed, and only the clips you edited are re-rendered." },
 ];
 
 export type PresetInfo = { name: string; use: string; shape: string; pause: number; pauseNote: string; captions: string; loud: string; text: string };
