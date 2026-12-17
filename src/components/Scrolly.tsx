@@ -11,7 +11,11 @@ export function Scrolly({ pinned, children }: { pinned: ReactNode; children: Rea
       <div data-pinned className="sticky top-[3.55rem] z-2 self-start max-lg:bg-[color-mix(in_srgb,var(--sec-bg)_92%,transparent)] max-lg:pt-[.6rem] max-lg:pb-[.4rem] max-lg:backdrop-blur-[10px] lg:top-[4.8rem] lg:flex lg:h-[calc(100svh-4.8rem)] lg:flex-col lg:justify-center-safe short-phone:static short-phone:bg-transparent short-phone:backdrop-blur-none">
         {pinned}
       </div>
-      <div>{children}</div>
+      <div>
+        {children}
+        {/* scroll room after the last step, so it stays beside the card for a moment before the section ends */}
+        <div aria-hidden="true" className="h-[34vh] max-lg:hidden" />
+      </div>
     </div>
   );
 }
@@ -32,8 +36,11 @@ export function Step({ on, compact, className, ...p }: ComponentProps<"article">
   return (
     <article
       className={cx(
-        "sstep group/step relative flex flex-col justify-center gap-[.9rem] pl-[1.4rem]",
-        compact ? "min-h-[40vh]" : "min-h-[56vh] max-lg:min-h-[48vh] tall-desktop:min-h-[48vh]",
+        "sstep group/step relative flex flex-col items-center justify-center gap-[.9rem] text-center",
+        // phones: plain stacked steps. Desktop: every step is pinned in the same box as the card (same top, same height),
+        // so its text is always centered beside the card. The negative margin makes each step take `scroll` of scroll distance.
+        compact ? "min-h-[40vh] lg:min-h-0 lg:mb-[calc(40vh-(100svh-4.8rem))]" : "min-h-[56vh] max-lg:min-h-[48vh] lg:min-h-0 lg:mb-[calc(56vh-(100svh-4.8rem))]",
+        "lg:sticky lg:top-[4.8rem] lg:h-[calc(100svh-4.8rem)] lg:not-[.on]:pointer-events-none lg:[&:nth-last-child(2)]:mb-0",
         on && "on",
         className,
       )}
@@ -58,9 +65,9 @@ export function StepNumber(p: ComponentProps<"span">) {
 
 /** Large lead sentence of a step. */
 export function StepBig(p: ComponentProps<"p">) {
-  return <p className="max-w-120 text-[1.3rem] leading-[1.35] tracking-[-.015em] text-ink max-lg:max-w-none" {...p} />;
+  return <p className="mx-auto max-w-120 text-[1.3rem] leading-[1.35] tracking-[-.015em] text-ink max-lg:max-w-none" {...p} />;
 }
 
 export function StepText(p: ComponentProps<"p">) {
-  return <p className="max-w-120 leading-[1.55] text-g500 max-lg:max-w-none" {...p} />;
+  return <p className="mx-auto max-w-120 leading-[1.55] text-g500 max-lg:max-w-none" {...p} />;
 }
