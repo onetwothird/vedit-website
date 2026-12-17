@@ -4,7 +4,7 @@
 
 **The official home page for [Vedit](https://github.com/onetwothird/vedit), the open-source AI video editor for content creators.**
 
-A single-page site built with React, TypeScript and Vite. It explains what Vedit does, shows the real app, and walks a visitor from "what is this?" to a first finished video.
+A single-page site built with React, TypeScript, Vite and Tailwind CSS. It explains what Vedit does, shows the real app, and walks a visitor from "what is this?" to a first finished video.
 
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -79,12 +79,13 @@ vedit-website/
 ├── index.html              # Entry page: metadata, fonts, theme script
 ├── public/
 │   ├── favicon.svg
+│   ├── apple-touch-icon.png  # Same mark as the favicon, for phone home screens
 │   └── images/             # Screenshots of Vedit Studio
 ├── src/
 │   ├── main.tsx            # Mounts the app
 │   ├── App.tsx             # Page order, top to bottom
 │   ├── data.ts             # All copy and facts, in one typed file
-│   ├── styles.css          # Design tokens and all styles
+│   ├── styles.css          # Tailwind theme (colors, fonts, easing), light/dark variables, keyframes and scroll motion
 │   ├── components/
 │   │   ├── TopBar.tsx      # Sticky bar, section links, mobile menu, scroll progress
 │   │   ├── Hero.tsx        # First screen and the animated timeline
@@ -92,7 +93,8 @@ vedit-website/
 │   │   ├── SectionsB.tsx   # Studio gallery, handled work, ways, output, changelog
 │   │   ├── SectionsC.tsx   # Install, presets, commands, FAQ, closing, footer
 │   │   ├── CountUp.tsx     # Number that counts up when scrolled into view
-│   │   └── ui.tsx          # Shared pieces: section head, code block, arrow
+│   │   ├── Scrolly.tsx     # Pinned card + scroll steps layout
+│   │   └── ui.tsx          # Shared pieces: wrap, section, title, button, pill, card, code block
 │   └── hooks/
 │       ├── useActiveSection.ts   # Which section is in view, plus scroll progress
 │       ├── useActiveStep.ts      # Which step is in the middle of the screen
@@ -130,7 +132,7 @@ Almost all of the words and numbers on the page live in [`src/data.ts`](src/data
 - **Responsive.** Checked from 320 px to 2560 px wide, with no sideways scrolling. On phones the pinned panels shrink so the text beside them stays in view.
 - **Accessibility.** A skip link, visible keyboard focus, labelled controls, live regions for the panels that change as you scroll, and the Escape key closes the mobile menu.
 
-Design tokens (colors, type, spacing, shadows) are CSS variables at the top of [`src/styles.css`](src/styles.css).
+Styling is Tailwind CSS v4 utility classes in the components. The theme (colors, fonts, easing, breakpoints) and the light/dark variables live at the top of [`src/styles.css`](src/styles.css); that file also holds the keyframes and the scroll-reveal and scroll-step motion, which utilities can't express. Colors adapt to the visitor's light or dark setting through CSS variables, so components use names like `bg-card` and `text-g500` and never need `dark:` variants.
 
 ## Deployment
 
