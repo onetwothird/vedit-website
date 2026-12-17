@@ -31,7 +31,7 @@ const CUT_STEPS = [
   { title: "You have the last word.", text: "Try it on the left: click any word to cut it, or click a struck-out word to bring it back. This is the same control you get in Vedit Studio.", note: "Your turn" },
 ];
 
-const demoBtn = "cursor-pointer rounded px-[.12em] transition-colors duration-150 hover:bg-g200 data-[cut]:text-g400 data-[cut]:line-through data-[cut]:decoration-cut data-[found]:bg-[color-mix(in_srgb,var(--color-cut)_18%,transparent)] data-[found]:[box-shadow:inset_0_-2px_0_var(--color-cut)]";
+const demoBtn = "cursor-(--cur-cut) data-[cut]:cursor-(--cur-undo) rounded px-[.12em] transition-colors duration-150 hover:bg-g200 data-[cut]:text-g400 data-[cut]:line-through data-[cut]:decoration-cut data-[found]:bg-[color-mix(in_srgb,var(--color-cut)_18%,transparent)] data-[found]:[box-shadow:inset_0_-2px_0_var(--color-cut)]";
 
 function CutDemo({ stage }: { stage: number }) {
   const auto = useMemo(() => new Set(TRANSCRIPT.flatMap((l, li) => l.words.flatMap((w, wi) => (w.auto ? [`${li}-${wi}`] : [])))), []);
