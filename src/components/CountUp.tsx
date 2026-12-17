@@ -28,5 +28,5 @@ export function CountUp({ value }: { value: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
-  return <b ref={ref} aria-label={value}>{m ? n : value}{m ? suffix : ""}</b>;
+  return <b ref={ref} aria-label={value} className="mb-[.7rem] block font-display text-[clamp(2.4rem,4vw,3.4rem)] leading-none font-extrabold tracking-[-.05em] tabular-nums">{m ? n : value}{m ? suffix : ""}</b>;
 }
