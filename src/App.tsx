@@ -9,7 +9,7 @@ export default function App() {
   useScrollEffects();
   return (
     <>
-      <a className="absolute top-2 -left-[999px] z-100 rounded-lg bg-ink px-[.9rem] py-2 text-bg focus:left-2" href="#main">Skip to content</a>
+      <a className="absolute top-2 -left-249.75 z-100 rounded-lg bg-ink px-[.9rem] py-2 text-bg focus:left-2" href="#main">Skip to content</a>
       <span id="top" />
       <TopBar />
       <main id="main">
