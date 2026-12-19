@@ -4,7 +4,6 @@ import { useActiveStep } from "../hooks/useActiveStep";
 import { Progress, Scrolly, Step, StepBig, StepText, StepTitle } from "./Scrolly";
 import { Arrow, Btn, CodeBlock, LinkArrow, Pill, Section, SectionHead, Title, Wrap, brand, cx, label, reveal } from "./ui";
 
-/* Get Vedit: price card + install tabs */
 type Tab = "win" | "easy" | "manual" | "cli" | "claude";
 const TABS: { id: Tab; label: string }[] = [
   { id: "win", label: "Windows, no code" }, { id: "easy", label: "easy.py" }, { id: "manual", label: "Manual" }, { id: "cli", label: "Command line" }, { id: "claude", label: "Claude Code" },
