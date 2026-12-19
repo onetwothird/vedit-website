@@ -22,7 +22,6 @@ export function BuiltOn() {
     </section>
   );
 }
-
 /* The cut: a pinned, clickable transcript. Scrolling the text beside it changes what Vedit is doing to it. */
 const CUT_STEPS = [
   { title: "You record. It all comes in.", text: "A raw take is full of dead air, “um”s and false starts. Editing by hand means scrubbing through every second to find them.", note: "Raw take" },
