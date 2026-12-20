@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 
-/** Counts a leading number up once it scrolls into view: "257 s" -> 0 ... 257 s. */
 export function CountUp({ value }: { value: string }) {
   const m = value.match(/^(\d+)(.*)$/);
   const target = m ? parseInt(m[1], 10) : 0;
