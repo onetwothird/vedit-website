@@ -1,122 +1,114 @@
-import { useState, type ComponentProps, type ReactNode } from "react";
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
+import { INSTALLER } from "../data";
 
 /** Joins class names, skipping falsy values. */
 export const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(Boolean).join(" ");
-
-/** Marks an element to fade and slide in when it scrolls into view. `step` staggers siblings (ms). */
-export const reveal = (step = 0, scale = false) => ({ "data-reveal": step, ...(scale ? { "data-scale": "" } : {}) });
+export const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /* ---------- layout ---------- */
-
 export function Wrap({ className, ...p }: ComponentProps<"div">) {
-  return <div className={cx("mx-auto w-[min(1180px,calc(100%_-_2.5rem))] max-[520px]:w-[min(1180px,calc(100%_-_2rem))] min-[1700px]:w-[min(1320px,calc(100%_-_5rem))]", className)} {...p} />;
+  return <div className={cx("mx-auto w-[min(1200px,calc(100%-2.5rem))]", className)} {...p} />;
 }
 
-/** A page section. `tint` gives it the grey wash; `--sec-bg` lets pinned cards inside match it. */
-export function Section({ tint, center, className, ...p }: ComponentProps<"section"> & { tint?: boolean; center?: boolean }) {
-  return <section className={cx("py-24", tint ? "bg-g50 [--sec-bg:var(--g50)]" : "[--sec-bg:var(--bg)]", center && "text-center", className)} {...p} />;
+const TONES = { white: "", soft: "bg-chip", keep: "bg-keep", night: "on-dark bg-night text-white" };
+/** A section of the page, edge to edge. `tone` is its color. */
+export function Band({ tone = "white", className, children, ...p }: ComponentProps<"section"> & { tone?: keyof typeof TONES }) {
+  return <section className={cx("py-14 lg:py-24", TONES[tone], className)} {...p}><Wrap>{children}</Wrap></section>;
 }
 
-/* ---------- type ---------- */
-
-const highlight = "[&_em]:not-italic [&_em]:bg-[linear-gradient(transparent_62%,color-mix(in_srgb,var(--ink)_14%,transparent)_62%)]";
-
-export function Title({ className, ...p }: ComponentProps<"h2">) {
-  return <h2 {...reveal()} className={cx("text-[clamp(2.2rem,5vw,3.6rem)] leading-none tracking-[-.045em]", highlight, className)} {...p} />;
-}
-
-export function Lead({ className, ...p }: ComponentProps<"p">) {
-  return <p {...reveal()} className={cx("max-w-[40rem] text-[1.2rem] leading-normal text-g500", className)} {...p} />;
-}
-
-export function SectionHead({ children, lead }: { children: ReactNode; lead?: ReactNode }) {
+/** A section's title and, under it, one sentence. */
+export function Head({ id, children, lead, className }: { id: string; children: ReactNode; lead?: ReactNode; className?: string }) {
   return (
-    <div className="text-center">
-      <Title>{children}</Title>
-      {lead && <Lead className="mx-auto mt-[1.2rem]">{lead}</Lead>}
+    <div className={cx("mb-8 max-w-[46rem] lg:mb-12", className)}>
+      <h2 id={id} className="title text-[clamp(1.9rem,4.4vw,3rem)] leading-[1.08]">{children}</h2>
+      {lead && <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.6] text-body in-[.on-dark]:text-night-body">{lead}</p>}
     </div>
   );
 }
 
-/** Small mono label, used above values and inside cards. */
-export const label = "font-mono text-[11px] leading-[normal] font-medium tracking-[.07em] text-g400 uppercase";
-
-/** The logo and name, used in the top bar, the menu and the footer. */
-export const brand = "flex items-center gap-[.55rem] text-[19px] font-semibold tracking-[-.02em] no-underline max-[520px]:text-[1.05rem] max-lg:min-h-11";
-
 /* ---------- controls ---------- */
-
-type Tone = "light" | "night";
-
-export function Btn({ ghost, sm, tone = "light", className, ...p }: ComponentProps<"a"> & { ghost?: boolean; sm?: boolean; tone?: Tone }) {
-  const color = tone === "night"
-    ? ghost ? "border-[#3a3a42] bg-transparent text-night-ink hover:border-night-ink hover:opacity-100" : "border-night-ink bg-night-ink text-night"
-    : ghost ? "border-g300 bg-transparent text-ink hover:border-ink hover:opacity-100" : "border-ink bg-ink text-ink-inv";
-  const size = sm ? "h-[2.4rem] rounded-[10px] px-4 text-[14.5px] max-lg:min-h-11" : "h-13 rounded-[14px] px-[1.6rem] text-[17px] max-[520px]:px-[1.1rem]";
+/** `className` replaces the colors, for buttons on footage. */
+export function Btn({ ghost, sm, className, ...p }: ComponentProps<"a"> & { ghost?: boolean; sm?: boolean }) {
   return (
     <a
-      className={cx("inline-flex cursor-pointer items-center justify-center gap-[.6rem] border font-medium no-underline transition-[translate,opacity] duration-250 ease-expo hover:-translate-y-0.5 hover:opacity-90", size, color, className)}
+      className={cx(
+        "inline-flex items-center justify-center gap-2 rounded-control border font-semibold whitespace-nowrap no-underline transition-[background-color,border-color,scale] duration-150 active:scale-[.97]",
+        sm ? "h-9 px-4 text-[13.5px] max-lg:h-11" : "h-12 px-6 text-[15.5px]",
+        className ?? (ghost ? "border-transparent bg-chip text-ink hover:border-ink" : "border-ink bg-ink text-ink-inv hover:bg-night2"),
+      )}
       {...p}
     />
   );
 }
 
-export function Arrow() {
-  return <i aria-hidden="true" className="inline-grid size-[1.15rem] place-items-center rounded-full border-[1.5px] border-current text-[10px] leading-none not-italic transition-transform duration-250 ease-expo group-hover:translate-x-[3px]">→</i>;
+/** Windows visitors get the installer itself; everyone else is taken to the ways to install. */
+const onWindows = typeof navigator !== "undefined" && /Windows/.test(navigator.userAgent);
+export function GetVedit({ sm, light }: { sm?: boolean; light?: boolean }) {
+  const className = light ? "border-white bg-white text-ink hover:bg-white/85" : undefined;
+  return onWindows
+    ? <Btn sm={sm} className={className} href={INSTALLER.url}>{sm ? "Download" : "Download for Windows"}</Btn>
+    : <Btn sm={sm} className={className} href="#install">{sm ? "Install" : "Install Vedit"}</Btn>;
 }
 
-export function LinkArrow({ className, ...p }: ComponentProps<"a">) {
-  return <a className={cx("group inline-flex items-center gap-2 text-[15px] font-medium no-underline", className)} {...p} />;
-}
-
-export function Pill({ fill, tone = "light", className, ...p }: ComponentProps<"span"> & { fill?: boolean; tone?: Tone }) {
-  const color = fill ? "border-ink bg-ink text-ink-inv" : tone === "night" ? "border-[#34343b] text-night-mute" : "border-g300 text-g500";
-  return <span className={cx("inline-block rounded-full border px-2.5 py-[5px] font-mono text-[11px] leading-none font-medium tracking-[.06em] uppercase", color, className)} {...p} />;
-}
-
-export function Chip({ on, className, ...p }: ComponentProps<"span"> & { on?: boolean }) {
-  return <span className={cx("rounded-full border px-[.8rem] py-[.35rem] font-mono text-[13px] leading-[normal]", on ? "border-ink bg-ink text-ink-inv" : "border-g300 bg-bg", className)} {...p} />;
-}
-
-/** A bordered card. `still` turns the lift-on-hover off; `pad` replaces the default padding. */
-export function Card({ still, pad = "p-[1.6rem]", className, ...p }: ComponentProps<"article"> & { still?: boolean; pad?: string }) {
+/** One choice out of a few: the app's segmented picker (real radio buttons, so arrow keys work). */
+export function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly T[]; onChange(v: T): void }) {
+  const id = useId();
   return (
-    <article
-      className={cx("min-w-0 rounded-[20px] border border-g200 bg-card", pad, !still && "hover:-translate-y-[3px] hover:border-g300 hover:[box-shadow:var(--shadow-hover)]", className)}
-      {...p}
-    />
+    <fieldset className="min-w-0">
+      <legend className="mb-2 text-[14px] font-medium text-body">{label}</legend>
+      <div className="inline-flex max-w-full flex-wrap gap-0.5 rounded-control bg-chip p-1">
+        {options.map((o) => (
+          <label key={o} className="relative cursor-pointer">
+            <input type="radio" name={id} className="peer absolute inset-0 cursor-pointer opacity-0" checked={o === value} onChange={() => onChange(o)} />
+            <span className="block rounded-chip px-4 py-2 text-[14px] leading-tight font-medium text-muted peer-checked:bg-panel peer-checked:text-ink peer-checked:shadow-[0_1px_2px_#18181a2e] peer-hover:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">{o}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
 /** A code block with a copy button. `#` starts a muted comment. */
 export function CodeBlock({ code }: { code: string }) {
-  const [copyLabel, setCopyLabel] = useState("Copy");
+  const [copied, setCopied] = useState("Copy");
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(code);
-      setCopyLabel("Copied");
+      setCopied("Copied");
     } catch {
-      setCopyLabel("Press Ctrl+C");
+      setCopied("Press Ctrl+C");
     }
-    setTimeout(() => setCopyLabel("Copy"), 1600);
+    setTimeout(() => setCopied("Copy"), 1600);
   };
-  const lines = code.split("\n").map((line, i) => {
-    const m = line.match(/^(.*?)(\s*#\s.*)$/);
-    return (
-      <span key={i}>
-        {m ? (<>{m[1]}<span className="text-g400">{m[2]}</span></>) : line}
-        {"\n"}
-      </span>
-    );
-  });
   return (
-    <div className="relative mb-4 rounded-[14px] border border-g200 bg-g50 text-left">
+    <div className="relative mb-4 rounded-control bg-panel">
       <button
-        className="absolute top-[.55rem] right-[.55rem] cursor-pointer rounded-lg border border-g300 bg-bg px-[.6rem] py-[.3rem] font-mono text-[11px] leading-[normal] font-medium tracking-[.05em] text-g500 uppercase hover:border-ink hover:text-ink max-lg:min-h-11"
-        type="button"
-        onClick={copy}
-      >{copyLabel}</button>
-      <pre className="m-0 max-w-full overflow-x-auto py-4 pr-20 pl-[1.1rem] text-[13.5px] leading-[1.7]"><code>{lines}</code></pre>
+        type="button" onClick={copy} aria-live="polite"
+        className="absolute top-2 right-2 cursor-pointer rounded-chip border border-transparent bg-chip px-3 py-1 text-[13px] font-medium text-body hover:border-ink hover:text-ink max-lg:min-h-11"
+      >{copied}</button>
+      <pre className="overflow-x-auto py-4 pr-24 pl-4 text-[13.5px] leading-[1.75]"><code>{code.split("\n").map((line, i) => {
+        const m = line.match(/^(.*?)(\s*#\s.*)$/);
+        return <span key={i}>{m ? <>{m[1]}<span className="text-muted">{m[2]}</span></> : line}{"\n"}</span>;
+      })}</code></pre>
     </div>
   );
+}
+
+/** The logo and name, as in the app's top bar. */
+export function Brand({ href = "#top" }: { href?: string }) {
+  return (
+    <a className="flex items-center gap-2.5 no-underline max-lg:min-h-11" href={href} aria-label="Vedit home">
+      <img src="favicon.svg" alt="" width={24} height={24} />
+      <span className="title text-[22px] leading-none normal-case">Vedit</span>
+    </a>
+  );
+}
+
+/** Repeatable bar heights (0 to 1), so a drawn waveform is the same on every render. */
+export function waveform(n: number, seed: number): number[] {
+  let s = seed;
+  return Array.from({ length: n }, (_, i) => {
+    s = (s * 9301 + 49297) % 233280;
+    return Math.max(0.12, Math.min(1, (s / 233280) * 0.7 * (0.55 + 0.45 * Math.sin(i / 7 + seed)) + 0.18));
+  });
 }
