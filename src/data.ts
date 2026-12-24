@@ -103,6 +103,30 @@ export const CHECKS: [string, string][] = [
   ["YouTube chapters", "written from the timeline"],
 ];
 
+/* ---------- the editing tools ---------- */
+/** True while the tools below are in the repository but not yet in the installer above. Set it to false in the release that has them. */
+export const TOOLS_COMING = true;
+/** Colour filters with the app's own numbers (app/src/edit/looks.json): a matrix on R, G and B, then gain * in^power + lift. */
+export type Look = { name: string; m: number[][]; gain: number[]; power: number[]; lift: number[] };
+export const LOOKS: Look[] = [
+  { name: "Punchy", m: [[1.1968, -0.1788, -0.0181], [-0.0532, 1.0712, -0.0181], [-0.0532, -0.1788, 1.232]], gain: [1.26, 1.26, 1.26], power: [1.0, 1.0, 1.0], lift: [-0.11, -0.11, -0.11] },
+  { name: "Golden hour", m: [[1.2746, -0.1223, -0.0123], [-0.0325, 1.0636, -0.011], [-0.0249, -0.0837, 0.8886]], gain: [1.0, 1.0, 1.0], power: [0.94, 0.94, 0.94], lift: [0.01, 0.01, 0.01] },
+  { name: "Teal", m: [[1.22, -0.12, -0.1], [-0.02, 1.0, 0.02], [-0.12, 0.14, 0.98]], gain: [1.06, 1.0, 0.94], power: [1.0, 1.0, 1.0], lift: [-0.03, 0.01, 0.05] },
+  { name: "Cinema", m: [[0.9002, 0.1179, 0.0119], [0.034, 0.9544, 0.0116], [0.033, 0.111, 0.826]], gain: [1.14, 1.14, 1.14], power: [1.05, 1.05, 1.05], lift: [-0.04, -0.03, 0.0] },
+  { name: "Neon", m: [[1.2, -0.2, 0.18], [-0.12, 1.04, 0.1], [0.12, -0.02, 1.24]], gain: [1.08, 1.08, 1.08], power: [1.08, 1.08, 1.08], lift: [-0.02, -0.03, 0.02] },
+  { name: "Black & white", m: [[0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722]], gain: [1.04, 1.04, 1.04], power: [1.0, 1.0, 1.0], lift: [-0.01, -0.01, -0.01] },
+];
+export const FRAMES = ["Whole game", "Cropped"] as const;
+export const EFFECTS = ["None", "Zoom punch", "Shake", "Color split"] as const;
+export const TOOLS: [string, string][] = [
+  ["Split, trim and reorder", "drag the pieces on the timeline"],
+  ["Slow motion", "0.25× to 4×, piece by piece"],
+  ["20 color filters", "each with its own strength"],
+  ["27 transitions", "one for every cut, or a different one on each"],
+  ["15 effects", "shake, glitch, zoom punch, VHS and more"],
+  ["10 sound effects", "boom, whoosh, riser and more"],
+];
+
 /* ---------- languages ---------- */
 export const LANGUAGE_FACTS: [string, string][] = [
   ["Not sure what to pick?", "Choose “Detect automatically” and Vedit listens for it."],
