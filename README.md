@@ -36,6 +36,7 @@ The page is one long scroll, top to bottom:
 | **What you can make** | The nine ways to start in Vedit Studio, each on its own footage. |
 | **How it works** | Four steps, with the app's own screens changing as you scroll. |
 | **Try it** | Switch the caption style and the frame shape on a playing clip. |
+| **Gameplay** | Switch the frame, the filter and the effect on game footage, and read what else the editor can do. |
 | **Languages** | All 100 languages Vedit understands. Point at one to see its name as a caption, in its own writing. |
 | **Speed** | Measured transcription times. |
 | **Output** | The files you get after a render, and what Vedit promises about them. |
@@ -93,6 +94,7 @@ vedit-website/
 │   │   ├── Make.tsx        # The nine ways to start
 │   │   ├── How.tsx         # Four steps with the app's screens
 │   │   ├── TryIt.tsx       # Caption styles and shapes
+│   │   ├── Tools.tsx       # Frames, filters and effects on game footage
 │   │   ├── Languages.tsx   # The language list
 │   │   ├── Reference.tsx   # Speed, presets, commands
 │   │   ├── Install.tsx     # Ways to install
@@ -117,6 +119,8 @@ Almost all of the words and numbers on the page live in [`src/data.ts`](src/data
 | The version, installer link and its size | `VERSION` and `INSTALLER` |
 | The nine ways to start | `CATEGORIES` |
 | The four "How it works" steps | `HOW_STEPS` |
+| The gameplay editing tools | `FRAMES`, `LOOKS`, `EFFECTS` and `TOOLS` |
+| The "Coming in the next version" note | `TOOLS_COMING` |
 | Presets | `PRESETS` |
 | CLI commands and where they fit | `STAGES` and `COMMANDS` |
 | What's new | `NEWS` |
@@ -125,7 +129,7 @@ Almost all of the words and numbers on the page live in [`src/data.ts`](src/data
 
 **Keep it true to Vedit.** Every number and claim should match the [main repository](https://github.com/onetwothird/vedit) (its README, `CHANGELOG.md` and guides). The site does not use invented testimonials, user counts or company logos. When Vedit changes, update `data.ts` to match.
 
-**With each release.** Update `VERSION`, `INSTALLER` (name and size) and `NEWS` together, so the download button never points at a file that isn't there.
+**With each release.** Once the release is public, update `VERSION`, `INSTALLER` (its size) and `NEWS` together, so the download button never points at a file that isn't there. Set `TOOLS_COMING` to `false` when the release has the tools it describes.
 
 **Screenshots.** Replace `home-light.webp`, `pick-light.webp`, `edit-light.webp` and `export-light.webp` in `public/images/` with new captures at 1440 × 900. Keep the names.
 
