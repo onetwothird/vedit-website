@@ -37,7 +37,7 @@ export function Languages() {
             >{name}</li>
           ))}
         </ul>
-        <div className="@container-size relative aspect-4/5verflow-hidden rounded-card bg-night max-lg:aspect-16/10 lg:sticky lg:top-24" aria-hidden="true">
+        <div className="@container-size relative aspect-4/5 overflow-hidden rounded-card bg-night max-lg:aspect-16/10 lg:sticky lg:top-24" aria-hidden="true">
           <Clip name="vlog" className="absolute inset-0 size-full object-cover" />
           <div className="absolute inset-x-[6%] bottom-[14%] text-center">
             <span
