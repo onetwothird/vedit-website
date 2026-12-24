@@ -107,7 +107,7 @@ export const CHECKS: [string, string][] = [
 export const LANGUAGE_FACTS: [string, string][] = [
   ["Not sure what to pick?", "Choose “Detect automatically” and Vedit listens for it."],
   ["Every kind of writing", "Arabic reads right to left. Japanese and Thai get no stray spaces."],
-  ["Narration", "Photo stories can be read aloud in 73 languages."],
+  ["Narration", "Photo stories can be read aloud in 98 languages. Where there is no native voice, one from a related language reads it."],
 ];
 
 /* ---------- speed: time to transcribe the same 120 s of Taglish, from the changelog ---------- */
