@@ -137,3 +137,9 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- the effects of the editing tools, as the app shows them ---------- */
+.fx-zoom-punch { animation: fx-punch 1.5s var(--ease) infinite; }
+.fx-shake { animation: fx-shake .42s linear infinite; }
+@keyframes fx-punch { 0% { scale: 1; } 8% { scale: 1.18; } 60%, 100% { scale: 1; } }
+@keyframes fx-shake { 0%, 100% { transform: scale(1.06) translate(0, 0); } 20% { transform: scale(1.06) translate(-1.6%, 1%); } 40% { transform: scale(1.06) translate(1.4%, -1.1%); } 60% { transform: scale(1.06) translate(-1%, -.8%); } 80% { transform: scale(1.06) translate(1.5%, .9%); } }
