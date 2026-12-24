@@ -1,36 +1,33 @@
+import { Faq, FinalCta, Footer, News, Output } from "./components/Closing";
+import { CutDemo } from "./components/CutDemo";
 import { Hero } from "./components/Hero";
-import { BuiltOn, How, Make, Personas, Project, Speed, Why } from "./components/SectionsA";
-import { Changelog, Handles, Output, PromiseCard, Studio, Trio, Ways } from "./components/SectionsB";
-import { Commands, Faq, FinalCta, Footer, Get, Presets } from "./components/SectionsC";
+import { How } from "./components/How";
+import { Install } from "./components/Install";
+import { Languages } from "./components/Languages";
+import { Make } from "./components/Make";
+import { Commands, Presets, Speed } from "./components/Reference";
 import { TopBar } from "./components/TopBar";
-import { useScrollEffects } from "./hooks/useScrollEffects";
+import { TryIt } from "./components/TryIt";
 
 export default function App() {
-  useScrollEffects();
   return (
     <>
-      <a className="absolute top-2 -left-249.75 z-100 rounded-lg bg-ink px-[.9rem] py-2 text-bg focus:left-2" href="#main">Skip to content</a>
+      <a className="absolute top-2 -left-249.75 z-100 rounded-control bg-ink px-4 py-2 text-ink-inv focus:left-2" href="#main">Skip to content</a>
       <span id="top" />
       <TopBar />
       <main id="main">
         <Hero />
-        <BuiltOn />
-        <Why />
-        <Personas />
-        <Speed />
+        <CutDemo />
         <Make />
-        <Project />
         <How />
-        <Studio />
-        <Handles />
-        <Ways />
-        <Trio />
+        <TryIt />
+        <Languages />
+        <Speed />
         <Output />
-        <PromiseCard />
-        <Changelog />
-        <Get />
+        <Install />
         <Presets />
         <Commands />
+        <News />
         <Faq />
         <FinalCta />
       </main>
