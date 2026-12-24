@@ -20,7 +20,7 @@ export function useActiveStep(count: number) {
       raf = 0;
       const vh = innerHeight;
       let pinned = 0;
-      if (col && innerWidth < 900 && getComputedStyle(col).position === "sticky") {
+      if (col && innerWidth < 960 && getComputedStyle(col).position === "sticky") {
         pinned = (parseFloat(getComputedStyle(col).top) || 0) + col.offsetHeight;
       }
       // desktop steps are pinned like the card: a step is current once it has locked into place
