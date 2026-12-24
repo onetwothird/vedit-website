@@ -4,7 +4,7 @@
 
 **The official home page for [Vedit](https://github.com/onetwothird/vedit), the open-source AI video editor for content creators.**
 
-A single-page site built with React, TypeScript, Vite and Tailwind CSS. It explains what Vedit does, shows the real app, and walks a visitor from "what is this?" to a first finished video.
+A single-page site built with React, TypeScript, Vite and Tailwind CSS. It explains what Vedit does on real footage, shows the app, and walks a visitor from "what is this?" to a first finished video.
 
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -31,19 +31,17 @@ The page is one long scroll, top to bottom:
 
 | Section | What it covers |
 | --- | --- |
-| **Hero** | The pitch, install and GitHub buttons, and an animated editor timeline where the pauses collapse. |
-| **Built on** | The open-source tools Vedit stands on. |
-| **The cut** | A pinned transcript. As you scroll, Vedit reads the words, flags the fillers and cuts them. You can also click any word to cut it yourself. |
-| **Who it is for** | Personas, from solo creators to teachers and event teams. |
-| **Speed** | Measured render times, with counters that count up as they enter view. |
-| **What you can make** | The nine ways to start in Vedit Studio. |
-| **How it works** | Four steps. The real Studio screenshot changes as you scroll through them. |
-| **Studio** | A tabbed gallery of the app's own screens. |
-| **Output** | The files you get after a render. |
+| **Hero** | The pitch, the installer, and an edit at work on real footage: drag along the timeline and the wide shot and the vertical clip follow. |
+| **The cut** | A pinned transcript. As you scroll, Vedit reads the words, marks the fillers and cuts them. You can also click any word to cut it yourself. |
+| **What you can make** | The nine ways to start in Vedit Studio, each on its own footage. |
+| **How it works** | Four steps, with the app's own screens changing as you scroll. |
+| **Try it** | Switch the caption style and the frame shape on a playing clip. |
+| **Languages** | All 100 languages Vedit understands. Point at one to see its name as a caption, in its own writing. |
+| **Speed** | Measured transcription times. |
+| **Output** | The files you get after a render, and what Vedit promises about them. |
 | **Install** | Windows with no code, `easy.py`, manual setup, the command line and the Claude Code skill. |
-| **Presets** | Eight platform presets. A pinned card shows what each one changes. |
-| **Commands** | Every CLI command, shown against the pipeline stage it belongs to. |
-| **FAQ and closing call to action** | Common questions, then a first-video command to copy. |
+| **Presets and commands** | Eight platform presets and every CLI command, shown against the pipeline stage it belongs to. |
+| **News, questions, closing** | What the latest release brought, common questions, and the installer again. |
 
 ## Getting started
 
@@ -76,29 +74,35 @@ Vite prints a local address, usually `http://localhost:5173`. The page reloads a
 
 ```text
 vedit-website/
-├── index.html              # Entry page: metadata, fonts, theme script
+├── index.html              # Entry page: metadata, share image, preloads
 ├── public/
-│   ├── favicon.svg
-│   ├── apple-touch-icon.png  # Same mark as the favicon, for phone home screens
-│   └── images/             # Screenshots of Vedit Studio
+│   ├── favicon.svg, icon-192.png, apple-touch-icon.png
+│   ├── images/             # The app's four screens, and share.jpg for link previews
+│   └── media/              # Footage and photos, with their sources in CREDITS.md
 ├── src/
 │   ├── main.tsx            # Mounts the app
 │   ├── App.tsx             # Page order, top to bottom
 │   ├── data.ts             # All copy and facts, in one typed file
-│   ├── styles.css          # Tailwind theme (colors, fonts, easing), light/dark variables, keyframes and scroll motion
+│   ├── languages.ts        # Every language: code, English name, its own name
+│   ├── styles.css          # Fonts, theme and what utilities can't express
+│   ├── fonts/              # The app's own fonts, served from this site
 │   ├── components/
-│   │   ├── TopBar.tsx      # Sticky bar, section links, mobile menu, scroll progress
-│   │   ├── Hero.tsx        # First screen and the animated timeline
-│   │   ├── SectionsA.tsx   # Built on, the cut, personas, speed, make, how it works
-│   │   ├── SectionsB.tsx   # Studio gallery, handled work, ways, output, changelog
-│   │   ├── SectionsC.tsx   # Install, presets, commands, FAQ, closing, footer
-│   │   ├── CountUp.tsx     # Number that counts up when scrolled into view
-│   │   ├── Scrolly.tsx     # Pinned card + scroll steps layout
-│   │   └── ui.tsx          # Shared pieces: wrap, section, title, button, pill, card, code block
+│   │   ├── TopBar.tsx      # Sticky bar, section links, mobile menu
+│   │   ├── Hero.tsx        # First screen and the working timeline
+│   │   ├── CutDemo.tsx     # The transcript that cuts itself
+│   │   ├── Make.tsx        # The nine ways to start
+│   │   ├── How.tsx         # Four steps with the app's screens
+│   │   ├── TryIt.tsx       # Caption styles and shapes
+│   │   ├── Languages.tsx   # The language list
+│   │   ├── Reference.tsx   # Speed, presets, commands
+│   │   ├── Install.tsx     # Ways to install
+│   │   ├── Closing.tsx     # Output, news, questions, last call, footer
+│   │   ├── Steps.tsx       # Pinned panel + scroll steps layout
+│   │   ├── Footage.tsx     # Video that plays only while it is on screen
+│   │   └── ui.tsx          # Shared pieces: band, heading, button, code block
 │   └── hooks/
-│       ├── useActiveSection.ts   # Which section is in view, plus scroll progress
-│       ├── useActiveStep.ts      # Which step is in the middle of the screen
-│       └── useScrollEffects.ts   # Scroll reveals and the hero fade
+│       ├── useActiveSection.ts   # Which section is in view
+│       └── useActiveStep.ts      # Which step is in the middle of the screen
 ├── vite.config.ts
 ├── tsconfig.json
 └── package.json
@@ -108,31 +112,36 @@ vedit-website/
 
 Almost all of the words and numbers on the page live in [`src/data.ts`](src/data.ts), kept apart from the layout. To change the site's copy you rarely need to touch a component.
 
-| Want to change | Edit in `data.ts` |
+| Want to change | Edit |
 | --- | --- |
+| The version, installer link and its size | `VERSION` and `INSTALLER` |
 | The nine ways to start | `CATEGORIES` |
 | The four "How it works" steps | `HOW_STEPS` |
-| Preset names, numbers and descriptions | `PRESET_INFO` and `PRESETS` |
-| CLI commands and where they fit | `COMMAND_INFO` and `COMMANDS` |
-| Studio gallery | `SHOTS` |
-| Frequently asked questions | `FAQ` |
-| Roadmap and changelog | `ROADMAP` and `CHANGELOG` |
-| The repository link used everywhere | `REPO` |
+| Presets | `PRESETS` |
+| CLI commands and where they fit | `STAGES` and `COMMANDS` |
+| What's new | `NEWS` |
+| Questions | `FAQ` |
+| The list of languages | [`src/languages.ts`](src/languages.ts) |
 
 **Keep it true to Vedit.** Every number and claim should match the [main repository](https://github.com/onetwothird/vedit) (its README, `CHANGELOG.md` and guides). The site does not use invented testimonials, user counts or company logos. When Vedit changes, update `data.ts` to match.
 
-**Screenshots.** Replace the files in `public/images/` with new captures of Vedit Studio. Keep the file names, or update the paths in `data.ts`.
+**With each release.** Update `VERSION`, `INSTALLER` (name and size) and `NEWS` together, so the download button never points at a file that isn't there.
+
+**Screenshots.** Replace `home-light.webp`, `pick-light.webp`, `edit-light.webp` and `export-light.webp` in `public/images/` with new captures at 1440 × 900. Keep the names.
+
+**Footage.** Only add footage you are allowed to publish, keep it silent and short, and list its source in [`public/media/CREDITS.md`](public/media/CREDITS.md).
 
 ## Design
 
-- **Look.** Monochrome, with one accent: red (`--cut`), used only for cuts and the playhead, the same idea as a cut mark on a video timeline. Headings use Bricolage Grotesque, body text uses Geist, and labels and code use Geist Mono. Fonts load from Google Fonts, so the page needs an internet connection to show them.
-- **Light and dark.** The site follows the visitor's system setting and updates live when it changes. There is no manual toggle.
-- **Scroll motion.** Sections fade in as they enter and out as they leave, so scrolling back up replays them. Four sections are "scrollytelling": a pinned panel stays on screen while the text beside it changes the panel (the cut, how it works, presets and commands).
-- **Reduced motion.** With `prefers-reduced-motion` on, scroll animations are removed and all text is shown at full strength.
-- **Responsive.** Checked from 320 px to 2560 px wide, with no sideways scrolling. On phones the pinned panels shrink so the text beside them stays in view.
-- **Accessibility.** A skip link, visible keyboard focus, labelled controls, live regions for the panels that change as you scroll, and the Escape key closes the mobile menu.
+- **Look.** White, with real footage. Two colors carry meaning, the same as in the app: yellow (`keep`) is what Vedit keeps, red (`cut`) is what it cuts. Everything else is black, white and grey.
+- **Type.** Bricolage Grotesque for titles, Geist for text, Geist Mono for code and Montserrat for captions on video. The files are in `src/fonts/`, so the page asks no other site for anything.
+- **Cursor.** On a computer the pointer is Vedit's own, and turns into a cutter where a click cuts something. Clicks answer only where they do something.
+- **Motion.** Things move when they show an edit: the timeline, the transcript, the clips. Sections don't fade in as you scroll.
+- **Reduced motion.** With `prefers-reduced-motion` on, footage shows a still picture and the demos change without moving.
+- **Responsive.** Works from 320 px wide with no sideways scrolling. On phones the pinned panels shrink so the text beside them stays in view.
+- **Accessibility.** A skip link, visible keyboard focus, labelled controls, and the Escape key closes the mobile menu.
 
-Styling is Tailwind CSS v4 utility classes in the components. The theme (colors, fonts, easing, breakpoints) and the light/dark variables live at the top of [`src/styles.css`](src/styles.css); that file also holds the keyframes and the scroll-reveal and scroll-step motion, which utilities can't express. Colors adapt to the visitor's light or dark setting through CSS variables, so components use names like `bg-card` and `text-g500` and never need `dark:` variants.
+Styling is Tailwind CSS v4 utility classes in the components. The theme (colors, fonts, corners, breakpoints) is at the top of [`src/styles.css`](src/styles.css).
 
 ## Deployment
 
@@ -143,6 +152,9 @@ Styling is Tailwind CSS v4 utility classes in the components. The theme (colors,
 1. Import the repository.
 2. Build command: `npm run build`
 3. Output directory: `dist`
+
+Link previews on social sites need the picture's full address. On Vercel the build fills it in by itself. On another host, set
+`SITE_URL` when building, for example `SITE_URL=https://example.com npm run build`.
 
 ### GitHub Pages
 
@@ -155,7 +167,7 @@ Fixes and improvements are welcome.
 
 1. Fork the repository and create a branch.
 2. Make your change, and run `npm run build` to confirm it type-checks and builds.
-3. Check the page at a phone width and a desktop width, in light and dark.
+3. Check the page at a phone width and a desktop width.
 4. Open a pull request that says what changed and why.
 
 For bugs or ideas about Vedit itself rather than this website, use the [main repository's issues](https://github.com/onetwothird/vedit/issues).
@@ -164,4 +176,4 @@ For bugs or ideas about Vedit itself rather than this website, use the [main rep
 
 Released under the [MIT License](LICENSE). Copyright © 2026 Angelito P. Decatoria III.
 
-Screenshots show Vedit Studio and belong to the Vedit project, which is also MIT licensed.
+Screenshots show Vedit Studio and belong to the Vedit project, which is also MIT licensed. The footage and photos come from Pexels; see [`public/media/CREDITS.md`](public/media/CREDITS.md). The fonts are under the SIL Open Font License, kept beside them in `src/fonts/`.
