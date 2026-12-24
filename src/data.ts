@@ -1,10 +1,10 @@
 /* Every word and number on the page. Keep it true to the main repository (README, CHANGELOG, guides). */
 export const REPO = "https://github.com/onetwothird/vedit";
-export const VERSION = "0.3.0";
+export const VERSION = "0.4.0";
 /** The Windows installer on the public release. Update the version, name and size together with each release. */
 export const INSTALLER = {
   url: `${REPO}/releases/download/v${VERSION}/Vedit.Studio_${VERSION}_x64-setup.exe`,
-  size: "238 MB",
+  size: "235 MB",
 };
 
 export type NavItem = { id: string; label: string };
@@ -169,14 +169,14 @@ export const PROMISES: [string, string][] = [
 
 /* ---------- what's new ---------- */
 export const NEWS: string[] = [
-  "Vedit Studio, the desktop app, with a Windows installer",
-  "Game and event highlights from loud bursts, fast motion and scene changes",
-  "Guided tours on every screen, worded for what you’re making",
-  "Any frame shape from 1:3 to 3:1, and 480p to 4K",
-  "B-roll that pauses the main video, and suggestions for where to put it",
-  "Ten caption fonts, so the preview and the export match",
-  "Speech recognition on NVIDIA GPUs: 257 seconds down to 10",
-  "A faster speech model for computers without one",
+  "Works in about 100 languages, and can recognize the language by itself",
+  "Narrators for photo stories in 98 languages",
+  "A new look, bright by default, with a dark theme one click away",
+  "Undo brings back exactly what was there before",
+  "Clips end before the “thank you for watching”, in about 20 languages",
+  "Automatic YouTube chapters for videos of 6 minutes or more",
+  "Game and event highlights in about half the time",
+  "The last captions of a video no longer go missing or show twice",
 ];
 
 /* ---------- questions ---------- */
@@ -184,7 +184,7 @@ export const FAQ: { q: string; a: string }[] = [
   { q: "Is Vedit free?", a: "Yes. It is open source under the MIT license, with no watermark. Premium voices from OpenAI or ElevenLabs are optional and use your own keys." },
   { q: "Does it change my original video?", a: "Never. Results are saved next to the original with a new name, and the working files live in a .edit folder." },
   { q: "Which languages does it caption?", a: "100 languages, plus Taglish (mixed English and Filipino). Pick yours when you import, or let Vedit detect it. Every language except English uses the most accurate speech model, so it is slower. The widely spoken ones come out best, so read the captions before you post. Vedit’s own buttons and menus are in English." },
-  { q: "Do I need a graphics card?", a: "No. An NVIDIA GPU is used by itself when there is one. Without it, Vedit uses a faster speech model that runs at about twice real time on a 6-core CPU." },
+  { q: "Do I need a graphics card?", a: "No. Vedit Studio runs on the processor, with a faster speech model that takes about half the length of the video on a 6-core CPU. The command line uses an NVIDIA GPU by itself when there is one." },
   { q: "Do I need an AI key?", a: "No. Clips, captions and game or event highlights all work without one. A key is optional, for picking clips and matching b-roll by meaning." },
   { q: "A caption is wrong. How do I fix it?", a: "In Vedit Studio, click the word in the transcript and fix its spelling. On the command line, edit edl.json, or ask Claude Code to change it, and render again. You can also add your own spellings to the brand kit." },
   { q: "Does it work on a Mac or Linux?", a: "The command line and the Claude Code skill do. The Vedit Studio installer is for Windows for now; on other systems you can run the app from its source." },
