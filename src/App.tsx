@@ -6,6 +6,7 @@ import { Install } from "./components/Install";
 import { Languages } from "./components/Languages";
 import { Make } from "./components/Make";
 import { Commands, Presets, Speed } from "./components/Reference";
+import { Tools } from "./components/Tools";
 import { TopBar } from "./components/TopBar";
 import { TryIt } from "./components/TryIt";
 
@@ -21,6 +22,7 @@ export default function App() {
         <Make />
         <How />
         <TryIt />
+        <Tools />
         <Languages />
         <Speed />
         <Output />
