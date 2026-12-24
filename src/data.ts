@@ -1,313 +1,199 @@
+/* Every word and number on the page. Keep it true to the main repository (README, CHANGELOG, guides). */
 export const REPO = "https://github.com/onetwothird/vedit";
+export const VERSION = "0.3.0";
+/** The Windows installer on the public release. Update the version, name and size together with each release. */
+export const INSTALLER = {
+  url: `${REPO}/releases/download/v${VERSION}/Vedit.Studio_${VERSION}_x64-setup.exe`,
+  size: "238 MB",
+};
 
 export type NavItem = { id: string; label: string };
-export const NAV_MAIN: NavItem[] = [
-  { id: "top", label: "Home" },
+export const NAV: NavItem[] = [
+  { id: "cut", label: "The cut" },
   { id: "make", label: "What you can make" },
   { id: "how", label: "How it works" },
-  { id: "studio", label: "Vedit Studio" },
-  { id: "features", label: "Features" },
-];
-export const NAV_START: NavItem[] = [
   { id: "install", label: "Install" },
-  { id: "cli", label: "Command line" },
-  { id: "claude", label: "Claude Code" },
-  { id: "presets", label: "Presets" },
-  { id: "reels", label: "Fact Reels" },
   { id: "faq", label: "Questions" },
-  { id: "open", label: "Open source" },
 ];
 
+/* ---------- the transcript demo ---------- */
+/** A spoken word, or a pause (no text). `auto` marks what Vedit cuts by itself. */
 export type Word = { text: string; dur: number; auto?: boolean };
 export type Line = { speaker: string; words: Word[] };
 const w = (text: string, dur: number, auto = false): Word => ({ text, dur, auto });
+const pause = (dur: number): Word => ({ text: "", dur, auto: true });
 export const TRANSCRIPT: Line[] = [
   {
-    speaker: "Speaker 1 · 00:00",
+    speaker: "Speaker 1",
     words: [
-      w("Nobody", 0.15), w("um", 0.3, true), w("tells", 0.2), w("you", 0.15), w("this", 0.2), w("when", 0.2),
-      w("you", 0.15), w("start.", 0.25), w("The", 0.15), w("first", 0.2), w("year", 0.2), w("is", 0.1),
-      w("uh,", 0.3, true), w("like,", 0.15), w("brutal.", 0.3),
+      w("Nobody", 0.4), w("um,", 0.4, true), w("tells", 0.25), w("you", 0.15), w("this", 0.2), w("when", 0.2), w("you", 0.15), w("start.", 0.4),
+      pause(1.1),
+      w("The", 0.15), w("first", 0.25), w("year", 0.25), w("is", 0.15), w("uh,", 0.4, true), w("brutal.", 0.5),
     ],
   },
   {
-    speaker: "Speaker 2 · 00:06",
+    speaker: "Speaker 2",
     words: [
-      w("I", 0.1), w("lost", 0.2), w("₱500", 0.3), w("on", 0.1), w("my", 0.1), w("first", 0.2), w("gig", 0.2),
-      w("and", 0.15), w("you", 0.15), w("know", 0.2), w("I", 0.1), w("almost", 0.25), w("quit.", 0.2),
+      pause(0.9),
+      w("I", 0.1), w("lost", 0.25), w("₱500", 0.6), w("on", 0.1), w("my", 0.15), w("first", 0.25), w("gig", 0.25),
+      w("and", 0.15), w("I", 0.1), w("almost", 0.35), w("quit.", 0.35),
     ],
   },
 ];
-
-export type Stat = { value: string; label: string };
-export const STATS: Stat[] = [
-  { value: "9", label: "ways to start, from a long podcast to a whole batch of files" },
-  { value: "4", label: "shapes at once: 16:9, 9:16, 1:1 and 4:5 from one edit" },
-  { value: "10s", label: "to transcribe 120 s of Taglish on an NVIDIA GPU" },
-  { value: "0", label: "cost. MIT licensed, with no watermark and no account" },
+export const CUT_STEPS: { title: string; text: string; note: string }[] = [
+  { title: "You record. It all comes in.", text: "A raw take is full of dead air, “um”s and false starts. Cutting it by hand means scrubbing through every second to find them.", note: "Raw take" },
+  { title: "Vedit reads every word.", text: "It writes down what was said, with the time of each word, then marks the fillers and the long pauses. Nothing is cut yet.", note: "Found" },
+  { title: "Then it cuts them.", text: "The marked parts go and the gaps close up. The timeline gets shorter, and no word is ever cut in half.", note: "Cut" },
+  { title: "You have the last word.", text: "Try it: click any word to cut it, or a crossed-out word to bring it back. It works the same way in the app.", note: "Your turn" },
 ];
 
-export type Category = { title: string; text: string; isNew?: boolean };
+/* ---------- what you can make: the app's own home screen ---------- */
+/** `video`: a clip in public/media, `at`: which part of it to keep in view. Without a video the photo story is drawn. */
+export type Category = { title: string; text: string; isNew?: boolean; seed: number; hot: number[]; video?: string; at?: string; size?: "wide" | "tall" };
+/** `seed` and `hot` draw the little timeline exactly as the app draws it (app/src/screens/home/CategoryMenu.tsx). */
 export const CATEGORIES: Category[] = [
-  { title: "Clip a long video", text: "Find the best 20 to 90 second moments in a podcast, stream or interview, crop them to vertical and add captions." },
-  { title: "Game highlights", isNew: true, text: "Finds the biggest moments in gameplay from loud bursts, fast action and big reactions. No speech needed." },
-  { title: "Tutorial or screen recording", isNew: true, text: "Cuts dead air and mistakes, keeps zooms off so text stays readable, adds chapters and captions." },
-  { title: "Webinar, class or sermon", isNew: true, text: "Turns a long talk into short clips that each hold a complete thought." },
-  { title: "Event or sports recap", isNew: true, text: "Picks the best moments of a wedding, trip, match or party from cheers, movement and scene changes." },
-  { title: "Edit a vlog", text: "Tidies the whole video: dead air, filler words and retakes cut, clean captions, its own shape." },
-  { title: "Quick Reel / Short", text: "One phone video becomes a fast 9:16 cut with pop-up captions." },
-  { title: "Photos + script to Reel", text: "Put photos in order, write what the narrator says, and get a voiced, captioned video." },
-  { title: "Batch & automate", text: "Add many videos at once. Vedit finds the clips in each and exports them while you do something else." },
+  { title: "Clip a long video", video: "clip", at: "50% 35%", size: "wide", seed: 1, hot: [6, 17, 27], text: "Find the best 20 to 90 second moments in a podcast, stream or interview, crop them to vertical and add captions." },
+  { title: "Quick Reel / Short", video: "hero", at: "40% 40%", size: "tall", seed: 7, hot: [], text: "Turns one phone video into a fast 9:16 cut with pop-up captions." },
+  { title: "Game highlights", video: "game", at: "40% 30%", isNew: true, seed: 2, hot: [4, 5, 15, 16, 28], text: "Finds the biggest moments in gameplay: loud bursts, fast action and big reactions. No speech needed." },
+  { title: "Tutorial or screen recording", video: "tutorial", at: "50% 40%", isNew: true, seed: 3, hot: [9, 22], text: "Cuts dead air and mistakes, keeps zooms off so text stays readable, and adds chapters and captions." },
+  { title: "Webinar, class or sermon", video: "webinar", at: "45% 20%", isNew: true, seed: 4, hot: [8, 19, 30], text: "Turns a long talk into short clips that each hold one complete thought." },
+  { title: "Event or sports recap", video: "event", at: "50% 40%", size: "wide", isNew: true, seed: 5, hot: [3, 12, 24], text: "Picks the best moments of a wedding, trip, match or party from cheers, movement and scene changes." },
+  { title: "Edit a vlog", video: "vlog", at: "50% 40%", size: "wide", seed: 6, hot: [], text: "Tidies the whole video: dead air, filler words and retakes cut, captions added, its own shape kept." },
+  { title: "Photos + script → Reel", seed: 8, hot: [], text: "Put photos and clips in order, write what to say over each, and get a narrated video with subtitles." },
+  { title: "Batch & automate", seed: 9, hot: [], text: "Add many videos at once. Vedit finds the clips in each and exports them while you do something else." },
 ];
 
-export const STEPS = [
-  { title: "Import", text: "Drop in a video. Vedit reads a word-level transcript, silences, scene changes and loudness." },
-  { title: "Pick clips", text: "Clips are ranked best first with a score and the reason each was picked. Untick any you don’t want." },
-  { title: "Edit", text: "Fix a word, cut a phrase, add a title or b-roll, change the framing. One rail of tools, one timeline." },
-  { title: "Export", text: "Render to any platform shape, with a .srt file, YouTube chapters and a thumbnail." },
+/* ---------- how it works ---------- */
+export const HOW_STEPS: { title: string; shot: string; alt: string; text: string; detail: string }[] = [
+  { title: "Import", shot: "home", alt: "The home screen: nine cards, one for each kind of video", text: "Say what you’re making and drop in a video.", detail: "Vedit writes a transcript with the time of every word and finds the pauses, scene changes and loud moments. Not sure which kind to pick? Choose a video and it suggests one." },
+  { title: "Pick clips", shot: "pick", alt: "The pick screen: clips ranked by score, with the chosen one playing", text: "The best moments come first.", detail: "Each clip has a score and the reason it was picked. Play them, untick the ones you don’t want, or ask for more." },
+  { title: "Edit", shot: "edit", alt: "The editor: clip list, vertical preview with captions, transcript and timeline", text: "Fix a word, cut a phrase, change the look.", detail: "Captions, text, b-roll, sound, framing, color, speed and transitions sit on one rail beside the timeline. What you see is what gets exported." },
+  { title: "Export", shot: "export", alt: "The export screen: chosen clips and platform shapes", text: "Get every shape at once.", detail: "The finished clips land in a folder next to your video, with subtitles and thumbnails if you want them. Your original is never changed." },
 ];
 
-export type Shot = { key: string; tab: string; src: string; caption: string };
-export const SHOTS: Shot[] = [
-  { key: "home", tab: "Home", src: "images/home.webp", caption: "Home. Choose what you are making, or choose a video and Vedit suggests the category." },
-  { key: "pick", tab: "Pick clips", src: "images/pick.webp", caption: "Pick clips. Every clip is scored and ranked best first, with the reason it was picked." },
-  { key: "edit", tab: "Edit", src: "images/edit.webp", caption: "Edit. Click a word to cut it or fix its spelling. Captions, text, b-roll, sound, framing, color, speed and transitions sit on one rail." },
-  { key: "framing", tab: "Framing", src: "images/framing.webp", caption: "Framing. Any shape from 1:3 to 3:1 and 480p to 4K, with crop, blur or pad. The preview matches the export." },
-  { key: "export", tab: "Export", src: "images/export.webp", caption: "Export. Render the clips you kept to the platform shapes you chose." },
-  { key: "guide", tab: "Guided tour", src: "images/guide.webp", caption: "Guided tour. A pointer walks you through each screen, worded for the kind of video you are making." },
+/* ---------- captions shown on the footage ---------- */
+/** What is said over the 8 seconds of the opening clip: each word's start in seconds. `cut` words are the ones Vedit
+    removes; the words from `HERO_BEST[0]` to `HERO_BEST[1]` are the moment it would post. */
+export const HERO_SECONDS = 8;
+export const HERO_BEST: [number, number] = [1.5, 5.1];
+export const HERO_WORDS: { text: string; at: number; cut?: boolean }[] = [
+  { text: "So,", at: 0.1, cut: true }, { text: "um,", at: 0.6, cut: true },
+  { text: "Nobody", at: 1.5 }, { text: "tells", at: 2.05 }, { text: "you", at: 2.5 }, { text: "this", at: 2.9 }, { text: "when", at: 3.35 }, { text: "you", at: 3.85 }, { text: "start.", at: 4.25 },
+  { text: "Uh,", at: 5.2, cut: true }, { text: "The", at: 5.9 }, { text: "first", at: 6.25 }, { text: "year", at: 6.65 }, { text: "is", at: 7.05 }, { text: "hard.", at: 7.35 },
+];
+export const HERO_LINE = ["Nobody", "tells", "you", "this", "when", "you", "start."];
+export const REEL_LINE = ["Okay", "watch", "this", "one", "more", "time"];
+
+/* ---------- try it ---------- */
+export const STYLES = ["Pop", "Box", "Karaoke", "Clean"] as const;
+export type CaptionStyle = (typeof STYLES)[number];
+/** focus: where the speaker is in the wide frame (x, y as fractions) and how far to zoom in. */
+export const SHAPES: { name: string; use: string; w: number; h: number; focus: [number, number, number] }[] = [
+  { name: "9:16", use: "Reels, Shorts and TikTok", w: 9, h: 16, focus: [0.45, 0.42, 1.1] },
+  { name: "4:5", use: "Instagram feed", w: 4, h: 5, focus: [0.45, 0.4, 1.25] },
+  { name: "1:1", use: "LinkedIn and other feeds", w: 1, h: 1, focus: [0.45, 0.36, 1.45] },
+  { name: "16:9", use: "YouTube", w: 16, h: 9, focus: [0.5, 0.5, 1] },
+];
+export const CHECKS: [string, string][] = [
+  ["Dead air and “um”s", "removed on word boundaries"],
+  ["Flubbed takes", "the last good take is the one kept"],
+  ["Jump cuts", "hidden with alternating punch-in zooms"],
+  ["Vertical crops", "follow the speaker’s face"],
+  ["Loudness", "set to the target of each platform"],
+  ["YouTube chapters", "written from the timeline"],
 ];
 
-export const FEATURES: { title: string; text: string }[] = [
-  { title: "Highlights", text: "Speech highlights find 20 to 90 second moments with a reason for each. Game and event highlights score every second for loud bursts, fast motion and scene cuts, and work offline with no AI key." },
-  { title: "Smart cuts", text: "Removes dead air, filler words and flubbed takes, keeping the final take. Cuts land on word boundaries, so a word is never cut in half. Alternating punch-in zooms hide jump cuts." },
-  { title: "Captions", text: "Word-by-word pop, box, karaoke and emoji styles, or clean subtitles. Ten bundled fonts so preview and export match on any computer. Works in English, Filipino and Taglish. Export .srt for YouTube." },
-  { title: "Framing", text: "Any shape from 1:3 to 3:1, 480p to 4K. Face-aware crops, and a choice of crop, blur or pad. The preview matches the export." },
-  { title: "B-roll", text: "Suggests photos and clips from a folder where the transcript names a thing or place. Use each as a cover, a small window, or an insert that pauses the main video." },
-  { title: "Audio", text: "Voice enhancement, optional noise reduction, music that ducks under speech, and loudness set to platform targets." },
-  { title: "Motion and color", text: "Ken Burns zoom and pan, speed ramps, fades, crossfade or whip transitions, color adjustment and 3D LUTs." },
-  { title: "Creator tools", text: "A brand kit (fonts, colors, logo, intro and outro, music, LUT) applied to every video. Thumbnails scored for sharpness, exposure and faces. YouTube chapters from the timeline." },
-  { title: "Podcasts and multicam", text: "Syncs cameras by audio, and switches to the active speaker from separate microphones." },
-  { title: "Story mode", text: "Photos plus a script become a voiced, captioned skit, with a different voice per character: free edge-tts voices, or OpenAI, ElevenLabs or Piper." },
-  { title: "Fast on a GPU", text: "Speech recognition runs on NVIDIA GPUs through CTranslate2 with no PyTorch. Without one, the large-v3-turbo model runs about twice real time on a 6-core CPU." },
+/* ---------- languages ---------- */
+export const LANGUAGE_FACTS: [string, string][] = [
+  ["Not sure what to pick?", "Choose “Detect automatically” and Vedit listens for it."],
+  ["Every kind of writing", "Arabic reads right to left. Japanese and Thai get no stray spaces."],
+  ["Narration", "Photo stories can be read aloud in 73 languages."],
 ];
 
-export const COMMANDS: [string, string][] = [
-  ["vedit doctor", "Checks FFmpeg, Python dependencies and voice engines."],
-  ["vedit auto VIDEO…", "The full pipeline: analyze, cut, brand, render."],
-  ["vedit analyze VIDEO…", "Transcript, silences, scene cuts, loudness, contact sheets."],
-  ["vedit autocut WORKDIR", "Writes a draft edl.json."],
-  ["vedit render EDL", "Renders an edit (--preview, --formats, --clips)."],
-  ["vedit captions EDL", "Builds caption files only."],
-  ["vedit thumbs VIDEO", "Thumbnail candidates and a final thumbnail (--title)."],
-  ["vedit multicam sync|speakers", "Camera sync and speaker detection."],
-  ["vedit reframe VIDEO", "Finds the subject position for vertical crops."],
-  ["vedit tts \"TEXT\"", "Text to speech with word timings."],
-  ["vedit story grid|voices|build", "Photo-and-script videos."],
-  ["vedit reels new|story|build|demo", "The Fact Reels kit."],
+/* ---------- speed: time to transcribe the same 120 s of Taglish, from the changelog ---------- */
+export const SPEED: { label: string; seconds: number; value: string; now?: boolean }[] = [
+  { label: "CPU, before 0.3.0", seconds: 257, value: "257 s" },
+  { label: "CPU today", seconds: 60, value: "about 60 s", now: true },
+  { label: "NVIDIA GPU today", seconds: 10, value: "10 s", now: true },
 ];
 
-export const PRESETS: string[][] = [
-  ["youtube", "Long-form, vlogs", "source", "0.45 s + punch-ins", "clean", "−14 LUFS"],
-  ["shorts", "YouTube Shorts", "9:16", "0.28 s", "pop", "−14 LUFS"],
-  ["tiktok", "TikTok", "9:16", "0.25 s", "pop", "−14 LUFS"],
-  ["reels", "Instagram Reels", "9:16", "0.28 s", "pop", "−14 LUFS"],
-  ["square", "LinkedIn, feeds", "1:1", "0.35 s", "box", "−14 LUFS"],
-  ["podcast", "Interviews", "source", "0.8 s, keeps fillers", "clean", "−16 LUFS"],
-  ["tutorial", "Screen recordings", "source", "0.5 s, no zoom", "clean", "−14 LUFS"],
-  ["clean", "Dead-air removal only", "source", "0.45 s", "none", "−14 LUFS"],
+/* ---------- presets ---------- */
+export type PresetInfo = { name: string; use: string; shape: string; pause: number; captions: "clean" | "pop" | "box" | "none"; loud: string; text: string };
+export const PRESETS: PresetInfo[] = [
+  { name: "youtube", use: "Long videos and vlogs", shape: "source", pause: 0.45, captions: "clean", loud: "−14", text: "Keeps your video’s own shape and hides jump cuts with punch-in zooms." },
+  { name: "shorts", use: "YouTube Shorts", shape: "9:16", pause: 0.28, captions: "pop", loud: "−14", text: "Vertical, tight pacing and pop-up word-by-word captions." },
+  { name: "tiktok", use: "TikTok", shape: "9:16", pause: 0.25, captions: "pop", loud: "−14", text: "Vertical, with the tightest pacing of all." },
+  { name: "reels", use: "Instagram Reels", shape: "9:16", pause: 0.28, captions: "pop", loud: "−14", text: "Vertical, tight pacing and pop-up word-by-word captions." },
+  { name: "square", use: "LinkedIn and feeds", shape: "1:1", pause: 0.35, captions: "box", loud: "−14", text: "A square with captions in a box, easy to read in a feed." },
+  { name: "podcast", use: "Interviews", shape: "source", pause: 0.8, captions: "clean", loud: "−16", text: "Allows longer pauses and keeps the fillers, so people sound natural." },
+  { name: "tutorial", use: "Screen recordings", shape: "source", pause: 0.5, captions: "clean", loud: "−14", text: "Never zooms, so on-screen text stays readable." },
+  { name: "clean", use: "Dead-air removal only", shape: "source", pause: 0.45, captions: "none", loud: "−14", text: "Trims the pauses and adds nothing." },
 ];
 
+/* ---------- commands ---------- */
+export const STAGES: { name: string; text: string }[] = [
+  { name: "Check setup", text: "FFmpeg, the Python packages and the voices are ready." },
+  { name: "Analyze", text: "Words with their times, silences, scene changes and loudness." },
+  { name: "Autocut", text: "A first edit list, from your preset and brand kit." },
+  { name: "Refine", text: "You, or Claude Code, change the edit list." },
+  { name: "Render", text: "Only the clips that changed are made again." },
+  { name: "Extras", text: "Several cameras, reframing, voices and photo stories." },
+];
+/** `stages`: which parts of the pipeline the command runs. */
+export const COMMANDS: { cmd: string; stages: number[]; text: string }[] = [
+  { cmd: "vedit auto VIDEO…", stages: [1, 2, 4], text: "The whole job in one go: analyze, cut, brand, render. Add --preset, --formats or --thumbs to shape the result." },
+  { cmd: "vedit doctor", stages: [0], text: "Run this after installing. You should see “ready” at the end." },
+  { cmd: "vedit analyze VIDEO…", stages: [1], text: "Collects the facts an edit is built from: transcript, silences, scene cuts, loudness and contact sheets." },
+  { cmd: "vedit autocut WORKDIR", stages: [2], text: "Turns those facts into a first edit list, edl.json." },
+  { cmd: "vedit render EDL", stages: [4], text: "Renders an edit. Use --preview for a fast copy, --formats for other shapes and --clips to choose clips." },
+  { cmd: "vedit captions EDL", stages: [4], text: "Builds the caption files only." },
+  { cmd: "vedit thumbs VIDEO", stages: [4], text: "Scores frames for sharpness, exposure and faces, then builds a 1280×720 thumbnail. Add --title for the words." },
+  { cmd: "vedit multicam sync|speakers", stages: [5], text: "Lines up cameras by their sound, and finds who is speaking from separate microphones." },
+  { cmd: "vedit reframe VIDEO", stages: [5], text: "Finds where the person is, so vertical crops keep them in frame." },
+  { cmd: "vedit tts \"TEXT\"", stages: [5], text: "Text to speech, with the time of each word." },
+  { cmd: "vedit story grid|voices|build", stages: [5], text: "Photos plus a script become a voiced, captioned video." },
+];
+
+/* ---------- output and promise ---------- */
+export const OUTPUT_FILES: { name: string; note: string; from?: boolean }[] = [
+  { name: "raw.mp4", note: "your original, never changed", from: true },
+  { name: "raw_youtube.mp4", note: "the finished video" },
+  { name: "raw_youtube.srt", note: "subtitles to upload" },
+  { name: "raw.edit/", note: "transcript, edit list, thumbnails" },
+];
+export const PROMISES: [string, string][] = [
+  ["Your files stay on your computer.", "Nothing is uploaded unless you choose to use the cloud."],
+  ["Your original is never changed.", "Every result is a new file beside it."],
+  ["Free, with no watermark.", "Open source under the MIT license. No account needed."],
+];
+
+/* ---------- what's new ---------- */
+export const NEWS: string[] = [
+  "Vedit Studio, the desktop app, with a Windows installer",
+  "Game and event highlights from loud bursts, fast motion and scene changes",
+  "Guided tours on every screen, worded for what you’re making",
+  "Any frame shape from 1:3 to 3:1, and 480p to 4K",
+  "B-roll that pauses the main video, and suggestions for where to put it",
+  "Ten caption fonts, so the preview and the export match",
+  "Speech recognition on NVIDIA GPUs: 257 seconds down to 10",
+  "A faster speech model for computers without one",
+];
+
+/* ---------- questions ---------- */
 export const FAQ: { q: string; a: string }[] = [
   { q: "Is Vedit free?", a: "Yes. It is open source under the MIT license, with no watermark. Premium voices from OpenAI or ElevenLabs are optional and use your own keys." },
-  { q: "Does it change my original video?", a: "Never. Outputs are saved next to the original with a new name, and the working files live in a .edit folder." },
-  { q: "Which languages does it caption?", a: "English, Filipino/Tagalog and Taglish (mixed English and Filipino) are built in. Pass --language with another code, like es or ja, to force a language. Filipino and Taglish use the most accurate speech model, so they are slower." },
-  { q: "Do I need a GPU?", a: "No. An NVIDIA GPU is used automatically when there is one. Without it, Vedit uses the large-v3-turbo model, which runs about twice real time on a 6-core CPU. Use --model base on slower laptops." },
-  { q: "Do I need an AI key?", a: "No. Game and event highlights work offline with no key. Keys are optional for AI features such as picking clips by meaning and matching b-roll by meaning." },
-  { q: "A caption is wrong. How do I fix it?", a: "In Vedit Studio, click the word in the transcript and fix its spelling. On the command line, edit edl.json, or ask Claude Code to change it and render again. You can also add custom spelling fixes to your brand kit." },
-  { q: "Can I use it in the browser?", a: "The same app can run as a web build with a cloud engine, where you sign in and upload a video. Videos and finished clips are removed 7 days after a project was last used. Setting it up yourself is covered in cloud/README.md in the repository." },
+  { q: "Does it change my original video?", a: "Never. Results are saved next to the original with a new name, and the working files live in a .edit folder." },
+  { q: "Which languages does it caption?", a: "100 languages, plus Taglish (mixed English and Filipino). Pick yours when you import, or let Vedit detect it. Every language except English uses the most accurate speech model, so it is slower. The widely spoken ones come out best, so read the captions before you post. Vedit’s own buttons and menus are in English." },
+  { q: "Do I need a graphics card?", a: "No. An NVIDIA GPU is used by itself when there is one. Without it, Vedit uses a faster speech model that runs at about twice real time on a 6-core CPU." },
+  { q: "Do I need an AI key?", a: "No. Clips, captions and game or event highlights all work without one. A key is optional, for picking clips and matching b-roll by meaning." },
+  { q: "A caption is wrong. How do I fix it?", a: "In Vedit Studio, click the word in the transcript and fix its spelling. On the command line, edit edl.json, or ask Claude Code to change it, and render again. You can also add your own spellings to the brand kit." },
+  { q: "Does it work on a Mac or Linux?", a: "The command line and the Claude Code skill do. The Vedit Studio installer is for Windows for now; on other systems you can run the app from its source." },
+  { q: "Can I use it in the browser?", a: "The same app can run as a website with a cloud engine that you set up yourself: people sign in and upload a video. Videos and finished clips are removed 7 days after a project was last used. The steps are in cloud/README.md in the repository." },
   { q: "Where do I get help?", a: "Run vedit doctor first, then check the troubleshooting table in the README. If you are still stuck, open an issue on GitHub." },
-];
-
-export const ROADMAP: { text: string; done: boolean }[] = [
-  { text: "Crossfade and whip transitions", done: true },
-  { text: "Automatic b-roll suggestions", done: true },
-  { text: "Karaoke and emoji captions", done: true },
-  { text: "Game and event highlights, b-roll inserts", done: true },
-  { text: "Speaker diarization for single-mic podcasts", done: false },
-  { text: "Chapters for webinars", done: false },
-  { text: "In-app GPU (CUDA) download", done: false },
-  { text: "Claude Code plugin marketplace listing", done: false },
-  { text: "PyPI release", done: false },
 ];
 
 export const CLAUDE_PROMPTS = [
   "Edit raw.mp4 into a tight YouTube video. Remove mistakes and slow parts, add captions and chapters, and suggest three titles.",
   "Create three TikToks from podcast_ep12.mp4, each with a strong hook.",
   "Make a 30-second skit from these four photos with a different voice for each character.",
-];
-
-/* ---------- homepage (larpr-style structure, Vedit content) ---------- */
-export const NAV_TOP: NavItem[] = [
-  { id: "intro", label: "Intro" },
-  { id: "how", label: "How it works" },
-  { id: "studio", label: "Studio" },
-  { id: "install", label: "Install" },
-  { id: "faq", label: "FAQ" },
-];
-
-export const BUILT_ON = ["FFmpeg", "libass", "faster-whisper", "edge-tts", "OpenCV", "NumPy", "Claude Code", "OpenAI", "ElevenLabs", "Piper", "CTranslate2", "Tauri"];
-
-export const PERSONAS: { title: string; text: string; tags: string; uses: string }[] = [
-  { title: "Podcaster", text: "Turn a 90-minute episode into a stack of clips. Each one has a score and a reason it was picked.", tags: "Clip a long video · Podcast preset", uses: "Highlights · captions · speaker switching" },
-  { title: "Streamer", text: "Find the loud bursts, fast action and big reactions in hours of gameplay. No speech needed.", tags: "Game highlights", uses: "Activity scoring · 9:16 export · offline" },
-  { title: "Teacher or speaker", text: "Cut a webinar, class or sermon into short clips that each hold one complete thought.", tags: "Webinar · Tutorial", uses: "Chapters · clean captions · no zoom" },
-  { title: "Vlogger", text: "Tidy the whole video in one pass: dead air, filler words and retakes gone, captions in.", tags: "Edit a vlog · Quick Reel", uses: "Smart cuts · punch-ins · thumbnails" },
-];
-
-export const SPEED: { value: string; label: string }[] = [
-  { value: "257 s", label: "120 s of Taglish on a CPU, before the GPU path" },
-  { value: "10 s", label: "the same 120 s on an NVIDIA GPU" },
-  { value: "2×", label: "real time on a 6-core CPU with large-v3-turbo" },
-  { value: "3 min", label: "for a 2-minute Filipino video on a normal PC" },
-];
-
-export const OUTPUT_FILES: [string, string][] = [
-  ["raw.mp4", "your original, never modified"],
-  ["raw_youtube.mp4", "the finished video"],
-  ["raw_youtube.srt", "subtitles for upload"],
-  ["raw.edit/", "transcript, edit list, thumbnails, cache"],
-];
-
-export const FORMATS = ["16:9", "9:16", "1:1", "4:5"];
-export const CAPTION_STYLES = ["pop", "box", "karaoke", "emoji", "clean"];
-export const PLATFORMS = ["YouTube", "Shorts", "TikTok", "Reels", "LinkedIn", "Podcast"];
-
-export const CHECKS = [
-  "Dead air and “um”s, removed on word boundaries",
-  "Flubbed takes, keeping the last one",
-  "Jump cuts, hidden with alternating punch-in zooms",
-  "Loudness, set to the target of each platform",
-  "Vertical crops that follow the speaker’s face",
-  "Chapters for YouTube, built from the timeline",
-];
-
-export const RUN_WAYS: { title: string; text: string; tag: string }[] = [
-  { title: "Vedit Studio", tag: "Desktop app", text: "Import, pick clips, edit, export. A Windows installer, dark and light themes, a guided tour on every screen." },
-  { title: "Command line", tag: "vedit auto", text: "One command turns a raw recording into a platform-ready video. Batch a whole folder with a glob." },
-  { title: "Claude Code skill", tag: "Skill", text: "Describe the result in a sentence. Claude reads the transcript, looks at frames, edits and renders." },
-  { title: "Web build", tag: "Cloud engine", text: "The same app in the browser, with a cloud engine you host yourself. Files are removed after 7 days." },
-];
-
-export const PROMISES = [
-  "Free and open source under the MIT license, with no watermark",
-  "Your original file is never modified",
-  "Runs on your computer. Nothing is uploaded unless you choose the cloud build",
-];
-
-export const CHANGELOG: string[] = [
-  "Vedit Studio, the desktop app, with a Windows installer",
-  "Game and event highlights from loud bursts, fast motion and scene cuts",
-  "Guided tours on every screen, worded for the category",
-  "Any frame shape from 1:3 to 3:1, 480p to 4K",
-  "B-roll inserts that pause the main video",
-  "Ten bundled caption fonts so preview and export match",
-  "Words at a time is exact: a chosen count is never exceeded",
-  "Speech recognition on the GPU: 257 s down to 10 s",
-  "large-v3-turbo for computers without an NVIDIA GPU",
-  "No-code Windows workflow with 1_INSTALL.bat and 2_MAKE_VIDEO.bat",
-  "Fact Reels starter kit with your own brand and footage",
-  "Story mode: continuous narration and pronunciation fixes",
-  "Suggest b-roll from the moments a clip names a thing or place",
-  "Transcription falls back to the CPU when the GPU can’t be used",
-];
-
-export const FREE_LIST = [
-  "All nine ways to start, in the desktop app",
-  "The full command line and every preset",
-  "The Claude Code skill",
-  "Captions in English, Filipino and Taglish",
-  "Multi-format export with thumbnails and chapters",
-  "The Fact Reels kit",
-  "Updates through GitHub, forever",
-];
-
-export const FOOT_CATEGORIES = ["Clip a long video", "Game highlights", "Tutorial or screen recording", "Webinar, class or sermon", "Event or sports recap", "Edit a vlog", "Quick Reel / Short"];
-
-/* ---------- timeline layout ---------- */
-export const CHAPTERS: NavItem[] = [
-  { id: "top", label: "Intro" },
-  { id: "cut", label: "The cut" },
-  { id: "ways", label: "Nine ways" },
-  { id: "how", label: "How it works" },
-  { id: "studio", label: "Studio" },
-  { id: "handles", label: "What it handles" },
-  { id: "run", label: "Run it" },
-  { id: "changes", label: "What’s new" },
-  { id: "install", label: "Install" },
-  { id: "reference", label: "Reference" },
-  { id: "faq", label: "FAQ" },
-  { id: "open", label: "Open source" },
-  { id: "export", label: "Export" },
-];
-
-export const HANDLED: [string, string][] = [
-  ["Dead air", "trimmed to your preset’s maximum pause"],
-  ["Filler words", "cut on word boundaries, never mid-word"],
-  ["Flubbed takes", "the last take is the one kept"],
-  ["Jump cuts", "hidden with alternating punch-in zooms"],
-  ["Loudness", "set to each platform’s target"],
-  ["Vertical crops", "follow the speaker’s face"],
-  ["Chapters", "built from your timeline for YouTube"],
-];
-
-export const PIPELINE = `             ┌──────────── analyze ────────────┐
-raw.mp4 ───▶ │ transcript (word timings)       │ ──▶ autocut ──▶ edl.json ──▶ render ──▶ final.mp4
-             │ silences · scenes · loudness    │                  ▲                     + .srt
-             │ contact sheets (frames)         │                  │                     + chapters
-             └─────────────────────────────────┘                  │                     + thumbnail
-                                                   Claude Code / you refine the edit`;
-
-/* ---------- scrollytelling ---------- */
-export const HOW_STEPS: { title: string; shot: string; text: string; detail: string }[] = [
-  { title: "Import", shot: "images/home.webp", text: "Drop in a video and choose what you’re making.", detail: "Vedit reads a word-level transcript, silences, scene changes and loudness. For game and event footage it also scores every second for loud bursts and fast motion, with no speech needed." },
-  { title: "Pick clips", shot: "images/pick.webp", text: "Clips are ranked best first.", detail: "Each clip has a score and the reason it was picked. Untick the ones you don’t want, and use the arrow keys to move between them." },
-  { title: "Edit", shot: "images/edit.webp", text: "Fix a word, cut a phrase, change the look.", detail: "Click a word to cut it or fix its spelling, and Shift-click to pick several. Captions, text, b-roll, sound, framing, color, speed and transitions sit on one rail beside the timeline." },
-  { title: "Export", shot: "images/export.webp", text: "Render to every shape you chose.", detail: "You get the video, an .srt file, YouTube chapters and a thumbnail. Your original is never changed, and only the clips you edited are re-rendered." },
-];
-
-export type PresetInfo = { name: string; use: string; shape: string; pause: number; pauseNote: string; captions: string; loud: string; text: string };
-export const PRESET_INFO: PresetInfo[] = [
-  { name: "youtube", use: "Long-form, vlogs", shape: "source", pause: 0.45, pauseNote: "+ punch-ins", captions: "clean", loud: "−14", text: "For long-form videos and vlogs. Keeps your video’s own shape, cuts pauses longer than 0.45 s and hides jump cuts with punch-in zooms. Clean subtitles." },
-  { name: "shorts", use: "YouTube Shorts", shape: "9:16", pause: 0.28, pauseNote: "", captions: "pop", loud: "−14", text: "For YouTube Shorts. Vertical 9:16, a tight 0.28 s pause limit and pop-up word-by-word captions." },
-  { name: "tiktok", use: "TikTok", shape: "9:16", pause: 0.25, pauseNote: "", captions: "pop", loud: "−14", text: "For TikTok. Vertical 9:16 with the tightest pacing of all, 0.25 s, and pop-up captions." },
-  { name: "reels", use: "Instagram Reels", shape: "9:16", pause: 0.28, pauseNote: "", captions: "pop", loud: "−14", text: "For Instagram Reels. Vertical 9:16, a 0.28 s pause limit and pop-up captions." },
-  { name: "square", use: "LinkedIn, feeds", shape: "1:1", pause: 0.35, pauseNote: "", captions: "box", loud: "−14", text: "For LinkedIn and feeds. A 1:1 square, 0.35 s pauses and boxed captions." },
-  { name: "podcast", use: "Interviews", shape: "source", pause: 0.8, pauseNote: "keeps fillers", captions: "clean", loud: "−16", text: "For interviews. Keeps your shape, allows longer 0.8 s pauses, keeps the fillers so people sound natural, and aims for a softer −16 LUFS." },
-  { name: "tutorial", use: "Screen recordings", shape: "source", pause: 0.5, pauseNote: "no zoom", captions: "clean", loud: "−14", text: "For screen recordings. Keeps your shape, trims pauses over 0.5 s, and never zooms, so on-screen text stays readable." },
-  { name: "clean", use: "Dead-air removal only", shape: "source", pause: 0.45, pauseNote: "", captions: "none", loud: "−14", text: "Dead-air removal only. Trims pauses over 0.45 s and adds no captions." },
-];
-
-export const PIPE_STAGES: { name: string; text: string }[] = [
-  { name: "Check setup", text: "Confirms FFmpeg, the Python packages and the voice engines are ready." },
-  { name: "Analyze", text: "Reads a word-level transcript, silences, scene changes and loudness, and makes frame contact sheets." },
-  { name: "Autocut", text: "Writes a draft edit list from those facts, using your preset and brand kit." },
-  { name: "Refine", text: "You, or Claude Code, edit edl.json: reorder clips, add overlays and chapters." },
-  { name: "Render", text: "Each clip is encoded to a cached segment, then one final pass adds captions, overlays and audio. Only changed clips re-render." },
-  { name: "Extras", text: "Multicam, reframing, voices, photo stories and the Fact Reels kit." },
-];
-
-/** stages lit for each command */
-export const COMMAND_INFO: { cmd: string; stages: number[]; text: string }[] = [
-  { cmd: "vedit doctor", stages: [0], text: "Run this after installing. You should see “ready” at the end." },
-  { cmd: "vedit auto VIDEO…", stages: [1, 2, 4], text: "The whole pipeline in one go: analyze, cut, brand, render. Add --preset, --formats and --thumbs to shape the result." },
-  { cmd: "vedit analyze VIDEO…", stages: [1], text: "Extracts the facts an edit is built from: transcript, silences, scene cuts, loudness and contact sheets." },
-  { cmd: "vedit autocut WORKDIR", stages: [2], text: "Turns those facts into a draft edl.json, using your preset and brand kit." },
-  { cmd: "vedit render EDL", stages: [4], text: "Renders an edit. Use --preview for a fast copy, --formats for other shapes and --clips to choose clips." },
-  { cmd: "vedit captions EDL", stages: [4], text: "Builds the caption files only." },
-  { cmd: "vedit thumbs VIDEO", stages: [4], text: "Scores frames for sharpness, exposure and faces, then builds a 1280×720 thumbnail. Add --title for the text." },
-  { cmd: "vedit multicam sync|speakers", stages: [5], text: "Syncs cameras by audio, and finds the active speaker from separate microphones." },
-  { cmd: "vedit reframe VIDEO", stages: [5], text: "Finds where the subject is, so vertical crops keep them in frame." },
-  { cmd: "vedit tts \"TEXT\"", stages: [5], text: "Text to speech with word timings." },
-  { cmd: "vedit story grid|voices|build", stages: [5], text: "Photos plus a script become a voiced, captioned video." },
-  { cmd: "vedit reels new|story|build|demo", stages: [5], text: "The Fact Reels kit: your photos and clips become branded “Did you know?” Reels." },
 ];
