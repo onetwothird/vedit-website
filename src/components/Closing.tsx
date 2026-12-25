@@ -99,7 +99,7 @@ export function Footer(): ReactNode {
         <div className="grid grid-cols-2 gap-10 lg:grid-cols-[2fr_1fr_1fr]">
           <div className="max-lg:col-span-2"><Brand /><p className="mt-3 max-w-[34ch] text-[15px] text-body">The open-source AI video editor for creators.</p></div>
           <Col title="Vedit" links={[["What you can make", "#make"], ["How it works", "#how"], ["Install", "#install"], ["Questions", "#faq"], ["All releases", `${REPO}/releases`]]} />
-          <Col title="Project" links={[["GitHub", REPO], ["Usage guide", file("docs/USAGE.md")], ["Report an issue", `${REPO}/issues`], ["Contributing", file("CONTRIBUTING.md")], ["Security", file("SECURITY.md")]]} />
+          <Col title="Project" links={[["GitHub", REPO], ["Usage guide", file("docs/USAGE.md")], ["Report an issue", `${REPO}/issues`], ["Contributing", file("CONTRIBUTING.md")], ["Security", file("SECURITY.md")], ["Privacy policy", "privacy/"], ["Terms of use", "terms/"]]} />
         </div>
         <p className="mt-10 text-[14px] text-muted">© 2026 Angelito P. Decatoria III. Released under the <a href={file("LICENSE")} {...ext}>MIT License</a>. Footage and photos from <a href="https://www.pexels.com" {...ext}>Pexels</a>. The people shown are not connected to Vedit.</p>
       </Wrap>
