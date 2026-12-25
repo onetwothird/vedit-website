@@ -76,12 +76,15 @@ Vite prints a local address, usually `http://localhost:5173`. The page reloads a
 ```text
 vedit-website/
 ├── index.html              # Entry page: metadata, share image, preloads
+├── privacy/, terms/, delete-data/   # One index.html each; Google and Facebook sign-in link to them
 ├── public/
 │   ├── favicon.svg, icon-192.png, apple-touch-icon.png
 │   ├── images/             # The app's four screens, and share.jpg for link previews
 │   └── media/              # Footage and photos, with their sources in CREDITS.md
 ├── src/
 │   ├── main.tsx            # Mounts the app
+│   ├── legal-main.tsx      # Mounts the privacy, terms and delete-your-data pages
+│   ├── legal.ts            # The words of those pages, the contact address and their date
 │   ├── App.tsx             # Page order, top to bottom
 │   ├── data.ts             # All copy and facts, in one typed file
 │   ├── languages.ts        # Every language: code, English name, its own name
@@ -99,6 +102,7 @@ vedit-website/
 │   │   ├── Reference.tsx   # Speed, presets, commands
 │   │   ├── Install.tsx     # Ways to install
 │   │   ├── Closing.tsx     # Output, news, questions, last call, footer
+│   │   ├── Legal.tsx       # Layout of the privacy, terms and delete-your-data pages
 │   │   ├── Steps.tsx       # Pinned panel + scroll steps layout
 │   │   ├── Footage.tsx     # Video that plays only while it is on screen
 │   │   └── ui.tsx          # Shared pieces: band, heading, button, code block
