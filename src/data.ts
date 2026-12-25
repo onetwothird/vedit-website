@@ -1,6 +1,6 @@
 /* Every word and number on the page. Keep it true to the main repository (README, CHANGELOG, guides). */
 export const REPO = "https://github.com/onetwothird/vedit";
-export const VERSION = "0.5.1";
+export const VERSION = "0.6.0";
 /** The Windows installer on the public release. Update the version, name and size together with each release. */
 export const INSTALLER = {
   url: `${REPO}/releases/download/v${VERSION}/Vedit.Studio_${VERSION}_x64-setup.exe`,
@@ -122,7 +122,7 @@ export const FRAMES = ["Whole game", "Cropped"] as const;
 export const EFFECTS = ["None", "Zoom punch", "Shake", "Color split"] as const;
 export const TOOLS: [string, string][] = [
   ["Split, trim and reorder", "drag the pieces on the timeline"],
-  ["Slow motion", "0.25× to 4×, piece by piece"],
+  ["Speed", "0.1× to 16×, piece by piece"],
   ["20 color filters", "each with its own strength"],
   ["27 transitions", "one for every cut, or a different one on each"],
   ["15 effects", "shake, glitch, zoom punch, VHS and more"],
@@ -131,7 +131,7 @@ export const TOOLS: [string, string][] = [
 
 /* ---------- languages ---------- */
 export const LANGUAGE_FACTS: [string, string][] = [
-  ["Not sure what to pick?", "Choose “Detect automatically” and Vedit listens for it."],
+  ["Not sure what to pick?", "Choose “Detect automatically” and Vedit listens for it. If the language is wrong, have it listen again and keep your cuts."],
   ["Every kind of writing", "Arabic reads right to left. Japanese and Thai get no stray spaces."],
   ["Narration", "Photo stories can be read aloud in 98 languages. Where there is no native voice, one from a related language reads it."],
 ];
@@ -195,12 +195,12 @@ export const PROMISES: [string, string][] = [
 
 /* ---------- what's new ---------- */
 export const NEWS: string[] = [
-  "Cuts land in the quiet around your words, with less dead air left in",
-  "A microphone recorded on its own track is no longer lost",
-  "A quiet speaker is brought up closer to a loud one",
-  "HDR phone videos keep their colors",
-  "Recordings with an uneven frame rate play more smoothly",
-  "Gameplay and events keep their bass",
+  "Whole sentences no longer go missing from the transcript and the captions",
+  "Type anything over the words in your captions, or leave words out",
+  "Wrong language? Vedit listens to the video again and keeps your cuts",
+  "Drag text and small pictures anywhere on the video",
+  "Very big edits export, with hundreds of texts, sounds and cuts",
+  "Speed from 0.1× to 16×, and up to 200 clips from one video",
 ];
 
 /* ---------- questions ---------- */
@@ -210,7 +210,7 @@ export const FAQ: { q: string; a: string }[] = [
   { q: "Which languages does it caption?", a: "100 languages, plus Taglish (mixed English and Filipino). Pick yours when you import, or let Vedit detect it. Every language except English uses the most accurate speech model, so it is slower. The widely spoken ones come out best, so read the captions before you post. Vedit’s own buttons and menus are in English." },
   { q: "Do I need a graphics card?", a: "No. Vedit Studio runs on the processor, with a faster speech model that takes about half the length of the video on a 6-core CPU. The command line uses an NVIDIA GPU by itself when there is one." },
   { q: "Do I need an AI key?", a: "No. Clips, captions and game or event highlights all work without one. A key is optional, for picking clips and matching b-roll by meaning." },
-  { q: "A caption is wrong. How do I fix it?", a: "In Vedit Studio, click the word in the transcript and fix its spelling. On the command line, edit edl.json, or ask Claude Code to change it, and render again. You can also add your own spellings to the brand kit." },
+  { q: "A caption is wrong. How do I fix it?", a: "In Vedit Studio, click the word in the transcript, or pick several, and type what it should say. If the whole language is wrong, Vedit can listen to the video again in the right one. On the command line, edit edl.json, or ask Claude Code to change it, and render again. You can also add your own spellings to the brand kit." },
   { q: "Does it work on a Mac or Linux?", a: "The command line and the Claude Code skill do. The Vedit Studio installer is for Windows for now; on other systems you can run the app from its source." },
   { q: "Can I use it in the browser?", a: "The same app can run as a website with a cloud engine that you set up yourself: people sign in and upload a video. Videos and finished clips are removed 7 days after a project was last used. The steps are in cloud/README.md in the repository." },
   { q: "Where do I get help?", a: "Run vedit doctor first, then check the troubleshooting table in the README. If you are still stuck, open an issue on GitHub." },
