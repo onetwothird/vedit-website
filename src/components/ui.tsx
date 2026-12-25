@@ -94,11 +94,11 @@ export function CodeBlock({ code }: { code: string }) {
   );
 }
 
-/** The logo and name, as in the app's top bar. */
-export function Brand({ href = "#top" }: { href?: string }) {
+/** The logo and name, as in the app's top bar. `root` is the way back to the site's top folder. */
+export function Brand({ href = "#top", root = "" }: { href?: string; root?: string }) {
   return (
     <a className="flex items-center gap-2.5 no-underline max-lg:min-h-11" href={href} aria-label="Vedit home">
-      <img src="favicon.svg" alt="" width={24} height={24} />
+      <img src={`${root}favicon.svg`} alt="" width={24} height={24} />
       <span className="title text-[22px] leading-none normal-case">Vedit</span>
     </a>
   );
