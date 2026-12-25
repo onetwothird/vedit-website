@@ -1,6 +1,6 @@
 /* Every word and number on the page. Keep it true to the main repository (README, CHANGELOG, guides). */
 export const REPO = "https://github.com/onetwothird/vedit";
-export const VERSION = "0.5.0";
+export const VERSION = "0.5.1";
 /** The Windows installer on the public release. Update the version, name and size together with each release. */
 export const INSTALLER = {
   url: `${REPO}/releases/download/v${VERSION}/Vedit.Studio_${VERSION}_x64-setup.exe`,
@@ -43,7 +43,7 @@ export const TRANSCRIPT: Line[] = [
 export const CUT_STEPS: { title: string; text: string; note: string }[] = [
   { title: "You record. It all comes in.", text: "A raw take is full of dead air, “um”s and false starts. Cutting it by hand means scrubbing through every second to find them.", note: "Raw take" },
   { title: "Vedit reads every word.", text: "It writes down what was said, with the time of each word, then marks the fillers and the long pauses. Nothing is cut yet.", note: "Found" },
-  { title: "Then it cuts them.", text: "The marked parts go and the gaps close up. The timeline gets shorter, and no word is ever cut in half.", note: "Cut" },
+  { title: "Then it cuts them.", text: "The marked parts go and the gaps close up. The timeline gets shorter, and every cut lands in the quiet between words.", note: "Cut" },
   { title: "You have the last word.", text: "Try it: click any word to cut it, or a crossed-out word to bring it back. It works the same way in the app.", note: "Your turn" },
 ];
 
@@ -95,11 +95,13 @@ export const SHAPES: { name: string; use: string; w: number; h: number; focus: [
   { name: "16:9", use: "YouTube", w: 16, h: 9, focus: [0.5, 0.5, 1] },
 ];
 export const CHECKS: [string, string][] = [
-  ["Dead air and “um”s", "removed on word boundaries"],
+  ["Dead air and “um”s", "cut in the quiet around each word"],
   ["Flubbed takes", "the last good take is the one kept"],
   ["Jump cuts", "hidden with alternating punch-in zooms"],
   ["Vertical crops", "follow the speaker’s face"],
   ["Loudness", "set to the target of each platform"],
+  ["Quiet speakers", "brought up closer to loud ones"],
+  ["HDR phone videos", "keep their colors"],
   ["YouTube chapters", "written from the timeline"],
 ];
 
@@ -193,14 +195,12 @@ export const PROMISES: [string, string][] = [
 
 /* ---------- what's new ---------- */
 export const NEWS: string[] = [
-  "Gameplay stays whole in a vertical clip, over a blurred copy of itself",
-  "Edit gameplay by time: split, reorder, trim, copy and slow down pieces",
-  "20 color filters, each with a strength",
-  "27 transitions, and a different one on every cut if you like",
-  "15 effects, such as shake, glitch, zoom punch and VHS",
-  "10 sound effects to drag on the timeline",
-  "Text with its own font, color, outline and entrance",
-  "Faster exports with a blurred background",
+  "Cuts land in the quiet around your words, with less dead air left in",
+  "A microphone recorded on its own track is no longer lost",
+  "A quiet speaker is brought up closer to a loud one",
+  "HDR phone videos keep their colors",
+  "Recordings with an uneven frame rate play more smoothly",
+  "Gameplay and events keep their bass",
 ];
 
 /* ---------- questions ---------- */
