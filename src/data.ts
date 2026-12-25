@@ -1,6 +1,6 @@
 /* Every word and number on the page. Keep it true to the main repository (README, CHANGELOG, guides). */
 export const REPO = "https://github.com/onetwothird/vedit";
-export const VERSION = "0.4.0";
+export const VERSION = "0.5.0";
 /** The Windows installer on the public release. Update the version, name and size together with each release. */
 export const INSTALLER = {
   url: `${REPO}/releases/download/v${VERSION}/Vedit.Studio_${VERSION}_x64-setup.exe`,
@@ -54,7 +54,7 @@ export type Category = { title: string; text: string; isNew?: boolean; seed: num
 export const CATEGORIES: Category[] = [
   { title: "Clip a long video", video: "clip", at: "50% 35%", size: "wide", seed: 1, hot: [6, 17, 27], text: "Find the best 20 to 90 second moments in a podcast, stream or interview, crop them to vertical and add captions." },
   { title: "Quick Reel / Short", video: "hero", at: "40% 40%", size: "tall", seed: 7, hot: [], text: "Turns one phone video into a fast 9:16 cut with pop-up captions." },
-  { title: "Game highlights", video: "game", at: "40% 30%", isNew: true, seed: 2, hot: [4, 5, 15, 16, 28], text: "Finds the biggest moments in gameplay: loud bursts, fast action and big reactions. No speech needed." },
+  { title: "Game highlights", video: "game", at: "40% 30%", isNew: true, seed: 2, hot: [4, 5, 15, 16, 28], text: "Finds the biggest moments in gameplay: loud bursts, fast action and big reactions. The whole game stays in view." },
   { title: "Tutorial or screen recording", video: "tutorial", at: "50% 40%", isNew: true, seed: 3, hot: [9, 22], text: "Cuts dead air and mistakes, keeps zooms off so text stays readable, and adds chapters and captions." },
   { title: "Webinar, class or sermon", video: "webinar", at: "45% 20%", isNew: true, seed: 4, hot: [8, 19, 30], text: "Turns a long talk into short clips that each hold one complete thought." },
   { title: "Event or sports recap", video: "event", at: "50% 40%", size: "wide", isNew: true, seed: 5, hot: [3, 12, 24], text: "Picks the best moments of a wedding, trip, match or party from cheers, movement and scene changes." },
@@ -105,7 +105,7 @@ export const CHECKS: [string, string][] = [
 
 /* ---------- the editing tools ---------- */
 /** True while the tools below are in the repository but not yet in the installer above. Set it to false in the release that has them. */
-export const TOOLS_COMING = true;
+export const TOOLS_COMING = false;
 /** Colour filters with the app's own numbers (app/src/edit/looks.json): a matrix on R, G and B, then gain * in^power + lift. */
 export type Look = { name: string; m: number[][]; gain: number[]; power: number[]; lift: number[] };
 export const LOOKS: Look[] = [
@@ -193,14 +193,14 @@ export const PROMISES: [string, string][] = [
 
 /* ---------- what's new ---------- */
 export const NEWS: string[] = [
-  "Works in about 100 languages, and can recognize the language by itself",
-  "Narrators for photo stories in 98 languages",
-  "A new look, bright by default, with a dark theme one click away",
-  "Undo brings back exactly what was there before",
-  "Clips end before the “thank you for watching”, in about 20 languages",
-  "Automatic YouTube chapters for videos of 6 minutes or more",
-  "Game and event highlights in about half the time",
-  "The last captions of a video no longer go missing or show twice",
+  "Gameplay stays whole in a vertical clip, over a blurred copy of itself",
+  "Edit gameplay by time: split, reorder, trim, copy and slow down pieces",
+  "20 color filters, each with a strength",
+  "27 transitions, and a different one on every cut if you like",
+  "15 effects, such as shake, glitch, zoom punch and VHS",
+  "10 sound effects to drag on the timeline",
+  "Text with its own font, color, outline and entrance",
+  "Faster exports with a blurred background",
 ];
 
 /* ---------- questions ---------- */
